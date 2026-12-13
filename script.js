@@ -226,26 +226,7 @@ const FILM_PHOTOS = [
   }
 ];
 
-const DEFAULT_WISHES = [
-  {
-    author: "Your Sizzy 💖",
-    color: "note-blush",
-    message:
-      "Happy 21st birthday to my sizzy Lexy! Thank you for being my constant partner-in-crime, confidante, and biggest cheerleader. Love you always!"
-  },
-  {
-    author: "The Squad ✨",
-    color: "note-butter",
-    message:
-      "Welcome to Chapter 21! To more spontaneous food trips, mirror selfies, and unstoppable laughter this year. Have the happiest birthday, Lexy!"
-  },
-  {
-    author: "Family 🎂",
-    color: "note-sage",
-    message:
-      "Watching you turn 21 into such a kind, joyful, and inspiring person is our greatest blessing. Wishing you good health and endless happiness!"
-  }
-];
+const DEFAULT_WISHES = [];
 
 // State
 let profileData = loadJSON(STORAGE_KEYS.profile, DEFAULT_PROFILE);
