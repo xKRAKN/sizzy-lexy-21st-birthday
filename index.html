@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d95d78" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sizzy Lexy 21st" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Happy 21st Birthday, Sizzy Lexy! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Ambient Background -->
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Envelope Reveal Screen -->
+  <section class="envelope-screen" id="envelopeScreen" aria-label="Birthday Envelope Reveal">
+    <div class="envelope-wrapper">
+      <p class="envelope-eyebrow">A Special 21st Scrapbook Just For You ✨</p>
+      <div class="envelope" id="envelopeCard" role="button" tabindex="0" aria-label="Open birthday surprise envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-preview">
+          <span>Happy 21st Birthday,</span>
+          <strong>Sizzy Lexy! 💖</strong>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="wax-seal" id="waxSeal">
+          <span>21</span>
+        </div>
+      </div>
+      <button class="open-btn" id="openEnvelopeBtn">
+        <span>Tap to Open Your Surprise</span>
+        <span class="sparkle-icon">🎉</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🎂</span>
+        <span class="brand-title" id="topbarTitle">Happy 21st Birthday, Sizzy Lexy!</span>
+      </div>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#letterSection">Note</a>
+        <a href="#thenNowSection">Then &amp; Now</a>
+        <a href="#reasonsSection">21 Reasons</a>
+        <a href="#polaroidSection">Memories</a>
+        <a href="#filmStripSection">Film Roll</a>
+        <a href="#cakeSection">Make a Wish</a>
+        <a href="#timeCapsuleSection">Time Capsule</a>
+        <a href="#wishesSection">Guestbook</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareScrapbookBtn" title="Share Scrapbook Link" aria-label="Share Scrapbook Link">
+          <span>📤</span>
+          <span class="btn-label">Share</span>
+        </button>
+        <button class="icon-btn" id="musicToggleBtn" title="Play/Pause Happy Birthday (JJ Heller)" aria-label="Play/Pause Happy Birthday (JJ Heller)">
+          <span id="musicIcon">🎵</span>
+          <span class="btn-label">Melody</span>
+        </button>
+        <button class="icon-btn primary-pill" id="customizeBtn" title="Customize Header & Letter">
+          <span>✏️</span>
+          <span class="btn-label">Customize</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrapbook Content -->
+  <main class="scrapbook-main" id="scrapbookMain">
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="washi-tape tape-top-left"></div>
+        <div class="washi-tape tape-top-right"></div>
+        <span class="hero-tag" id="heroBadge">✨ Chapter 21 • December 14, 2026 ✨</span>
+        <h1 class="hero-title" id="heroTitle">Happy 21st Birthday, Sizzy Lexy!</h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          Twenty-one trips around the sun filled with laughter, late-night talks, spontaneous adventures, and unforgettable memories together.
+        </p>
+        <div class="hero-cta-row">
+          <button class="action-btn rose-btn" id="celebrateBurstBtn">🎊 Shower Confetti</button>
+          <a href="#cakeSection" class="action-btn cream-btn">🕯️ Blow Out 21 Candles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Handwritten Birthday Letters From Multiple People -->
+    <section class="letter-section" id="letterSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">✉️ Personal Notes</span>
+        <h2 class="section-heading">Letters For Sizzy Lexy</h2>
+        <p class="section-hint">Switch between notes from different people or customize the active letter</p>
+      </div>
+
+      <div class="letter-tabs" id="letterTabs" role="tablist" aria-label="Birthday letters from different senders"></div>
+
+      <div class="paper-sheet">
+        <div class="paper-pin" aria-hidden="true">📌</div>
+        <div class="letter-header">
+          <span class="letter-date" id="letterDate">December 14, 2026 • Turning 21!</span>
+          <h3 class="letter-greeting" id="letterGreeting">Dearest Sizzy Lexy,</h3>
+        </div>
+        <div class="letter-body" id="letterBody"></div>
+      </div>
+    </section>
+
+    <!-- "Then vs. Now" Childhood Comparison Slider -->
+    <section class="then-now-section" id="thenNowSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">🕰️ Then vs. Now</span>
+        <h2 class="section-heading">From Baby Lexy to Chapter 21</h2>
+        <p class="section-hint">Drag the slider left and right to compare her throwback days with today</p>
+      </div>
+
+      <div class="then-now-switcher" role="tablist" aria-label="Choose comparison pair">
+        <button class="pair-btn active" data-pair="0" role="tab" aria-selected="true">🎄 Christmas Throwback vs. 21st Celebration</button>
+        <button class="pair-btn" data-pair="1" role="tab" aria-selected="false">🚗 Road-Trip Smile vs. Sizzy Selfie</button>
+      </div>
+
+      <div class="compare-frame">
+        <div class="compare-container" id="compareContainer">
+          <!-- "Now" Photo (Base Layer) -->
+          <img id="compareNowImg" src="images/photo-05.jpg" alt="Lexy Now at 21" class="compare-img" />
+          <span class="compare-badge badge-now" id="compareNowLabel">NOW • 21 ✨</span>
+
+          <!-- "Then" Photo (Clipped Overlay Layer) -->
+          <div class="compare-overlay" id="compareOverlay">
+            <img id="compareThenImg" src="images/photo-15.jpg" alt="Baby Lexy Throwback" class="compare-img" />
+            <span class="compare-badge badge-then" id="compareThenLabel">THEN • OG DAYS 🎄</span>
+          </div>
+
+          <!-- Draggable Handle -->
+          <div class="compare-divider" id="compareDivider" style="left: 50%;">
+            <div class="compare-handle" aria-hidden="true">⇄</div>
+          </div>
+
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="compare-range"
+            id="compareRange"
+            aria-label="Slide to compare Then and Now photos"
+          />
+        </div>
+        <p class="compare-caption" id="compareCaption">
+          Same radiant smile—from Christmas tree days to turning 21! 💖
+        </p>
+      </div>
+    </section>
+
+    <!-- "21 Things We Love About Lexy" Flip Cards -->
+    <section class="reasons-section" id="reasonsSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">💖 Chapter 21 Milestone</span>
+        <h2 class="section-heading">21 Things We Love About Sizzy Lexy</h2>
+        <p class="section-hint">Tap any numbered card to flip it open • Click the text on a flipped card to edit</p>
+      </div>
+      <div class="reasons-controls">
+        <button class="action-btn cream-btn" id="flipAllBtn">✨ Flip All 21 Cards</button>
+        <button class="action-btn cream-btn" id="resetFlipBtn">🔄 Reset Cards</button>
+      </div>
+      <div class="reasons-grid" id="reasonsGrid"></div>
+    </section>
+
+    <!-- Polaroid Memory Wall -->
+    <section class="gallery-section" id="polaroidSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">📸 Scrapbook Wall</span>
+        <h2 class="section-heading">Favorite Moments With Lexy</h2>
+        <p class="section-hint">Click any photo to view full-screen • Click any handwritten caption to edit it</p>
+      </div>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <!-- 35mm Film Strip Roll -->
+    <section class="film-section" id="filmStripSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">🎞️ 35mm Throwback Roll</span>
+        <h2 class="section-heading">Through The Years &amp; Night Outs</h2>
+        <p class="section-hint">Scroll through the film reel or click a frame to inspect</p>
+      </div>
+      <div class="film-strip-container">
+        <div class="film-sprockets top" aria-hidden="true"></div>
+        <div class="film-frames-track" id="filmFramesTrack"></div>
+        <div class="film-sprockets bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake -->
+    <section class="cake-section" id="cakeSection">
+      <div class="cake-card">
+        <span class="section-kicker">🎂 Make a Birthday Wish</span>
+        <h2 class="section-heading">Close Your Eyes &amp; Blow Out The Candles!</h2>
+        <p class="section-hint" id="cakeStatusText">Tap each flame or hit the button below to blow out your 21 candles</p>
+
+        <div class="cake-stage">
+          <div class="cake-illustration" id="cakeIllustration">
+            <!-- "21" Number Candles Container -->
+            <div class="candles-row number-candles-row" id="candlesRow">
+              <div class="candle number-candle" data-candle="0">
+                <div class="flame" role="button" tabindex="0" aria-label="Blow out number 2 candle"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+                <div class="number-digit">2</div>
+              </div>
+              <div class="candle number-candle" data-candle="1">
+                <div class="flame" role="button" tabindex="0" aria-label="Blow out number 1 candle"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+                <div class="number-digit">1</div>
+              </div>
+            </div>
+
+            <!-- Cake Tiers -->
+            <div class="cake-top-tier">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="cake-ribbon">Happy 21st Lexy!</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <div class="cake-controls">
+          <button class="action-btn rose-btn" id="blowCandlesBtn">💨 Blow Out Candles</button>
+          <button class="action-btn mic-btn" id="micBlowBtn">🎙️ Use Mic to Blow</button>
+          <button class="action-btn cream-btn" id="relightCandlesBtn">🔥 Relight Candles</button>
+        </div>
+        <div class="mic-meter-wrap" id="micMeterWrap" aria-hidden="true">
+          <span class="mic-meter-label" id="micMeterLabel">Listening for your breath... blow near your mic! 💨</span>
+          <div class="mic-meter-bar"><div class="mic-meter-fill" id="micMeterFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time Capsule Message for 22 -->
+    <section class="capsule-section" id="timeCapsuleSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">⏳ Future Lexy Vault</span>
+        <h2 class="section-heading">Time Capsule For Your 22nd Birthday</h2>
+        <p class="section-hint">Write a secret letter, goal, or prediction to your 22-year-old self and seal it until December 14, 2027</p>
+      </div>
+
+      <div class="capsule-card" id="capsuleCard">
+        <!-- Unsealed Form View -->
+        <form class="capsule-form" id="capsuleForm">
+          <div class="capsule-badge-row">
+            <span class="capsule-pill">📅 Opens: December 14, 2027</span>
+            <span class="capsule-pill">🔒 Saved in Browser Vault</span>
+          </div>
+          <label class="capsule-label">
+            <span>Dear 22-Year-Old Lexy,</span>
+            <textarea
+              id="capsuleMessage"
+              rows="5"
+              placeholder="Write your hopes for 21, favorite memories from today, or questions for yourself one year from now..."
+              maxlength="1200"
+              required
+            ></textarea>
+          </label>
+          <div class="capsule-bottom-row">
+            <input
+              type="text"
+              id="capsuleMood"
+              placeholder="Current mood / vibe at 21 (e.g., Grateful & hyped ✨)"
+              maxlength="80"
+            />
+            <button type="submit" class="action-btn rose-btn">🔐 Seal Time Capsule</button>
+          </div>
+        </form>
+
+        <!-- Sealed Vault View -->
+        <div class="capsule-sealed-view" id="capsuleSealedView" hidden>
+          <div class="capsule-wax-emblem" aria-hidden="true">⏳</div>
+          <h3 class="capsule-sealed-title">Sealed For December 14, 2027</h3>
+          <p class="capsule-sealed-meta" id="capsuleSealedMeta">Sealed on December 14, 2026</p>
+          <p class="capsule-countdown" id="capsuleCountdown"></p>
+
+          <div class="capsule-peek-box" id="capsulePeekBox" hidden>
+            <p class="capsule-peek-mood" id="capsulePeekMood"></p>
+            <p class="capsule-peek-text" id="capsulePeekText"></p>
+          </div>
+
+          <div class="capsule-sealed-actions">
+            <button type="button" class="action-btn cream-btn" id="togglePeekCapsuleBtn">👁️ Peek Inside</button>
+            <button type="button" class="action-btn cream-btn" id="editCapsuleBtn">✏️ Rewrite Capsule</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Wishes Guestbook Wall -->
+    <section class="wishes-section" id="wishesSection">
+      <div class="section-title-wrap">
+        <span class="section-kicker">💌 Sticky Note Wall</span>
+        <h2 class="section-heading">Birthday Wishes For Sizzy Lexy</h2>
+        <p class="section-hint">Pin a heartfelt message or funny inside joke to the scrapbook board</p>
+      </div>
+
+      <form class="wish-form" id="wishForm">
+        <div class="wish-inputs">
+          <input type="text" id="wishAuthor" placeholder="Your name (e.g., Your Sizzy)" maxlength="35" required />
+          <select id="wishColor" aria-label="Sticky note color">
+            <option value="note-blush">🌸 Blush Pink Note</option>
+            <option value="note-butter">🍋 Warm Butter Note</option>
+            <option value="note-sage">🌿 Soft Sage Note</option>
+            <option value="note-lavender">💜 Lavender Note</option>
+          </select>
+        </div>
+        <textarea id="wishMessage" rows="3" placeholder="Write your 21st birthday wish for Lexy..." maxlength="260" required></textarea>
+        <button type="submit" class="action-btn rose-btn">📌 Pin Birthday Note</button>
+      </form>
+
+      <div class="wishes-board" id="wishesBoard"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Thumb Dock (Android & iOS) -->
+  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Mobile quick navigation">
+    <a href="#letterSection" class="dock-item"><span>✉️</span><span>Note</span></a>
+    <a href="#reasonsSection" class="dock-item"><span>💖</span><span>21</span></a>
+    <a href="#polaroidSection" class="dock-item"><span>📸</span><span>Photos</span></a>
+    <a href="#cakeSection" class="dock-item"><span>🎂</span><span>Cake</span></a>
+    <a href="#timeCapsuleSection" class="dock-item"><span>⏳</span><span>Capsule</span></a>
+    <a href="#wishesSection" class="dock-item"><span>💌</span><span>Wishes</span></a>
+  </nav>
+
+  <footer class="scrapbook-footer">
+    <p>Made with love for <strong>Sizzy Lexy's 21st Birthday</strong> • December 14, 2026 ✨</p>
+  </footer>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <div class="lightbox-card">
+      <button class="modal-close" id="closeLightboxBtn" aria-label="Close photo viewer">✕</button>
+      <button class="lightbox-nav prev" id="prevPhotoBtn" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="Birthday memory" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button class="lightbox-nav next" id="nextPhotoBtn" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- Customize Scrapbook Modal -->
+  <div class="modal-backdrop" id="customizeModal" role="dialog" aria-modal="true" aria-label="Customize Birthday Page">
+    <div class="customize-card">
+      <div class="customize-header">
+        <h3>✏️ Personalize Scrapbook</h3>
+        <button class="modal-close" id="closeCustomizeBtn" aria-label="Close customize dialog">✕</button>
+      </div>
+      <form id="customizeForm" class="customize-form">
+        <label>
+          <span>Letter Sender Name</span>
+          <input type="text" id="inputLetterSender" maxlength="35" required />
+        </label>
+        <label>
+          <span>Letter Greeting</span>
+          <input type="text" id="inputLetterGreeting" maxlength="50" required />
+        </label>
+        <label>
+          <span>Hero Headline</span>
+          <input type="text" id="inputHeroTitle" maxlength="60" required />
+        </label>
+        <label>
+          <span>Top Badge / Age or Date</span>
+          <input type="text" id="inputHeroBadge" maxlength="60" required />
+        </label>
+        <label>
+          <span>Birthday Letter Message</span>
+          <textarea id="inputLetterText" rows="5" maxlength="800" required></textarea>
+        </label>
+        <label>
+          <span>Letter Sign-Off</span>
+          <input type="text" id="inputSignature" maxlength="80" required />
+        </label>
+        <div class="customize-actions">
+          <button type="button" class="action-btn cream-btn" id="resetCustomizeBtn">Reset Default</button>
+          <button type="submit" class="action-btn rose-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <audio id="birthdaySongAudio" preload="metadata" loop></audio>
+</body>
+</html>
