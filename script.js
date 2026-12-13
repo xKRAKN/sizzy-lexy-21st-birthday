@@ -53,7 +53,7 @@ const POLAROID_PHOTOS = [
   {
     id: "p1",
     src: "images/photo-10.JPG",
-    defaultCaption: "Happy birthday to my sizzy Lexy! Always matching energy 💕",
+    defaultCaption: "Austine and Lexy💕",
     tilt: "-2.2deg"
   },
   {
@@ -65,7 +65,7 @@ const POLAROID_PHOTOS = [
   {
     id: "p3",
     src: "images/photo-01.JPG",
-    defaultCaption: "Hallway squad check & cake box surprise! 🍰✨",
+    defaultCaption: "Hallway squad check✨",
     tilt: "-1.5deg"
   },
   {
@@ -83,7 +83,7 @@ const POLAROID_PHOTOS = [
   {
     id: "p6",
     src: "images/photo-09.JPG",
-    defaultCaption: "Studio booth chaos—nobody kept a straight face 😂📸",
+    defaultCaption: "Cuzies📸",
     tilt: "1.6deg"
   },
   {
