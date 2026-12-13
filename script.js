@@ -1,1211 +1,1794 @@
-// Default Scrapbook Data for Sizzy Lexy's 21st Birthday
-const STORAGE_KEYS = {
-  profile: "lexy_bday_profile_v21",
-  captions: "lexy_bday_captions_v1",
-  wishes: "lexy_bday_wishes_v1",
-  reasons: "lexy_bday_reasons_v21",
-  capsule: "lexy_bday_time_capsule_22_v1"
-};
-
-const DEFAULT_LETTERS = [
-  {
-    id: "sizzy",
-    sender: "Your Sizzy 💖",
-    greeting: "Dearest Sizzy Lexy,",
-    dateLabel: "December 14, 2026 • Turning 21!",
-    body:
-      "Happy, happy 21st birthday to my sizzy Lexy! Looking back at all our snapshots—from crazy school days and late-night street hangouts to dress-up celebrations and childhood throwbacks—it's impossible not to smile.\n\nThank you for always bringing warmth, humor, and genuine kindness everywhere you go. May this new chapter bring you endless reasons to laugh until your stomach hurts, dreams that turn into reality, and people who cherish you just as much as we do.",
-    signoffLead: "Cheers to more memories, more spontaneous trips, and an amazing year ahead!",
-    signature: "— Forever cheering you on, Your Sizzy 💖"
-  },
-  {
-    id: "squad",
-    sender: "The Squad ✨",
-    greeting: "Hey Birthday Girl Lexy,",
-    dateLabel: "Chapter 21 • Squad Note",
-    body:
-      "Twenty-one looks so good on you! Between chaotic studio booth sessions, random food runs, and late-night chika that stretches way past midnight, every hangout with you turns into a story we bring up for months.\n\nHere's to bigger adventures, zero dull moments, and keeping our core energy strong all year long.",
-    signoffLead: "See you at the next celebration—drinks and laughs on us!",
-    signature: "— Always in your corner, The Squad 🥂✨"
-  },
-  {
-    id: "family",
-    sender: "Family 🎂",
-    greeting: "Happy 21st, Sweet Lexy,",
-    dateLabel: "December 14 • Family Love",
-    body:
-      "Watching you grow into such a kind-hearted, resilient, and bright young woman fills our hearts with so much pride. Even as you step into your twenties and chase new goals, you'll always have your home base cheering for you.\n\nMay good health, peace of mind, and genuine joy follow you wherever life takes you.",
-    signoffLead: "Wishing you blessings upon blessings on your special day.",
-    signature: "— With all our love, Family ❤️"
-  }
-];
-
-const DEFAULT_PROFILE = {
-  heroTitle: "Happy 21st Birthday, Sizzy Lexy!",
-  heroBadge: "✨ Chapter 21 • December 14, 2026 ✨",
-  letters: DEFAULT_LETTERS,
-  activeLetterId: "sizzy"
-};
-
-const THEN_NOW_PAIRS = [
-  {
-    thenSrc: "images/photo-15.jpeg",
-    nowSrc: "images/photo-05.JPG",
-    thenLabel: "THEN • OG DAYS 🎄",
-    nowLabel: "NOW • 21 ✨",
-    caption: "Same radiant smile—from Christmas tree days to turning 21! 💖"
-  },
-  {
-    thenSrc: "images/photo-14.jpeg",
-    nowSrc: "images/photo-10.JPG",
-    thenLabel: "THEN • ROAD TRIP 🚗",
-    nowLabel: "NOW • SIZZY DUO 💕",
-    caption: "From childhood backseat grins to matching energy with your sizzy! ✨"
-  }
-];
-
-const DEFAULT_REASONS = [
-  "Your contagious laugh that instantly brightens any room 😂✨",
-  "Always down for spontaneous food trips and late-night chika 🍔🌙",
-  "Giving the warmest hugs and best advice whenever we need it 🤗💖",
-  "Never failing to serve iconic poses in every group photo 📸✌️",
-  "Your loyal, ride-or-die energy as the best sizzy ever 💕",
-  "Turning ordinary school or hangout days into core memories 🎒🌟",
-  "Your unmatched sense of humor and witty comebacks 🤣💬",
-  "Showing up wholeheartedly for the people you love ❤️",
-  "Making everyone around you feel welcome and appreciated 🌸",
-  "Your fearless confidence stepping into Chapter 21 👑✨",
-  "All our chaotic mirror selfies that never miss 🪞🤪",
-  "Knowing how to turn any stressful day into a laugh session ☀️",
-  "Your kindness and genuine heart that inspires the whole squad 🌷",
-  "Being the ultimate hype-woman in every milestone 🎉📣",
-  "Keeping our childhood memories alive while making new ones 🎄📷",
-  "Your effortless style and glow in every celebration dress-up ✨💃",
-  "Listening without judgment whenever life gets overwhelming 🫶",
-  "Bringing pure main-character joy wherever you go 🌟",
-  "Every inside joke only we understand 😆🤫",
-  "Growing stronger, wiser, and kinder every single year 🌱💫",
-  "Because there is simply no one else like Sizzy Lexy! 🎂🥂"
-];
-
-const POLAROID_PHOTOS = [
-  {
-    id: "p1",
-    src: "images/photo-10.JPG",
-    defaultCaption: "Happy birthday to my sizzy Lexy! Always matching energy 💕",
-    tilt: "-2.2deg"
-  },
-  {
-    id: "p2",
-    src: "images/photo-05.JPG",
-    defaultCaption: "Red & white celebration night around your birthday cake 🎂❤️",
-    tilt: "1.8deg"
-  },
-  {
-    id: "p3",
-    src: "images/photo-01.JPG",
-    defaultCaption: "Hallway squad check & cake box surprise! 🍰✨",
-    tilt: "-1.5deg"
-  },
-  {
-    id: "p4",
-    src: "images/photo-07.JPEG",
-    defaultCaption: "Poolside getaway & non-stop sunshine laughs 🌴☀️",
-    tilt: "2.4deg"
-  },
-  {
-    id: "p5",
-    src: "images/photo-11.jpg",
-    defaultCaption: "Gold fringe backdrop & our signature wacky poses ✨✌️",
-    tilt: "-2deg"
-  },
-  {
-    id: "p6",
-    src: "images/photo-09.JPG",
-    defaultCaption: "Studio booth chaos—nobody kept a straight face 😂📸",
-    tilt: "1.6deg"
-  },
-  {
-    id: "p7",
-    src: "images/photo-03.jpg",
-    defaultCaption: "Yellow & black team spirit with the whole crew 💛🖤",
-    tilt: "-1.8deg"
-  },
-  {
-    id: "p8",
-    src: "images/photo-08.JPG",
-    defaultCaption: "Mirror selfie stack—pure chaotic bestie energy 🪞🤪",
-    tilt: "2.1deg"
-  },
-  {
-    id: "p9",
-    src: "images/photo-12.JPG",
-    defaultCaption: "Slumber party pile-up & late-night chika session 🛏️💬",
-    tilt: "-1.4deg"
-  },
-  {
-    id: "p10",
-    src: "images/photo-16.jpeg",
-    defaultCaption: "Sunset heart by the sea with Mama Bing 🌅💖",
-    tilt: "1.9deg"
-  },
-  {
-    id: "p11",
-    src: "images/photo-17.jpeg",
-    defaultCaption: "Golden hour laughs & sweet memories with my sizzy ✨🧡",
-    tilt: "-1.7deg"
-  },
-  {
-    id: "p12",
-    src: "images/photo-18.jpeg",
-    defaultCaption: "Sunset love by the waves—stepping into 21 🌊🫶",
-    tilt: "1.5deg"
-  }
-];
-
-const FILM_PHOTOS = [
-  {
-    id: "f1",
-    src: "images/photo-02.jpg",
-    frameLabel: "FRAME 01 • NIGHT CAKE",
-    defaultCaption: "Late-night street celebration with a mini chocolate cake 🍫🕯️"
-  },
-  {
-    id: "f2",
-    src: "images/photo-04.JPEG",
-    frameLabel: "FRAME 02 • PARTY NIGHT",
-    defaultCaption: "All-black dress code & VIP passes on the dancefloor 🎶🕶️"
-  },
-  {
-    id: "f3",
-    src: "images/photo-06.jpg",
-    frameLabel: "FRAME 03 • STREETLIGHT",
-    defaultCaption: "Under the streetlights after a long night of laughs 🌙✨"
-  },
-  {
-    id: "f4",
-    src: "images/photo-13.jpeg",
-    frameLabel: "FRAME 04 • PALM WALK",
-    defaultCaption: "Evening stroll under the glowing palm trees 🌴💫"
-  },
-  {
-    id: "f5",
-    src: "images/photo-14.jpeg",
-    frameLabel: "FRAME 05 • THROWBACK",
-    defaultCaption: "Throwback road-trip smile from day one 🚗💖"
-  },
-  {
-    id: "f6",
-    src: "images/photo-15.jpeg",
-    frameLabel: "FRAME 06 • OG DAYS",
-    defaultCaption: "Christmas tree throwback—cute since day one! 🎄🎁"
-  }
-];
-
-const DEFAULT_WISHES = [
-  {
-    author: "Your Sizzy 💖",
-    color: "note-blush",
-    message:
-      "Happy 21st birthday to my sizzy Lexy! Thank you for being my constant partner-in-crime, confidante, and biggest cheerleader. Love you always!"
-  },
-  {
-    author: "The Squad ✨",
-    color: "note-butter",
-    message:
-      "Welcome to Chapter 21! To more spontaneous food trips, mirror selfies, and unstoppable laughter this year. Have the happiest birthday, Lexy!"
-  },
-  {
-    author: "Family 🎂",
-    color: "note-sage",
-    message:
-      "Watching you turn 21 into such a kind, joyful, and inspiring person is our greatest blessing. Wishing you good health and endless happiness!"
-  }
-];
-
-// State
-let profileData = loadJSON(STORAGE_KEYS.profile, DEFAULT_PROFILE);
-if (!Array.isArray(profileData.letters) || profileData.letters.length === 0) {
-  profileData = {
-    heroTitle: profileData.heroTitle || DEFAULT_PROFILE.heroTitle,
-    heroBadge: profileData.heroBadge || DEFAULT_PROFILE.heroBadge,
-    letters: [
-      {
-        ...DEFAULT_LETTERS[0],
-        body: profileData.letterText || DEFAULT_LETTERS[0].body,
-        signature: profileData.signature || DEFAULT_LETTERS[0].signature
-      },
-      ...DEFAULT_LETTERS.slice(1)
-    ],
-    activeLetterId: "sizzy"
-  };
-}
-if (!profileData.activeLetterId) {
-  profileData.activeLetterId = profileData.letters[0].id;
-}
-let savedCaptions = loadJSON(STORAGE_KEYS.captions, {});
-let wishesList = loadJSON(STORAGE_KEYS.wishes, DEFAULT_WISHES);
-let savedReasons = loadJSON(STORAGE_KEYS.reasons, DEFAULT_REASONS);
-let allGalleryItems = [];
-let currentLightboxIndex = 0;
-
-// Birthday Song Player — "Happy Birthday" by JJ Heller
-const BIRTHDAY_SONG_SRC = "audio/happy-birthday-jj-heller.mp3";
-let audioCtx = null;
-let isPlayingMelody = false;
-let melodyTimer = null;
-let songAudioEl = null;
-let songListenersAttached = false;
-
-const BIRTHDAY_NOTES = [
-  { freq: 261.63, dur: 0.32 }, { freq: 261.63, dur: 0.32 },
-  { freq: 293.66, dur: 0.62 }, { freq: 261.63, dur: 0.62 },
-  { freq: 349.23, dur: 0.62 }, { freq: 329.63, dur: 1.1 },
-  { freq: 261.63, dur: 0.32 }, { freq: 261.63, dur: 0.32 },
-  { freq: 293.66, dur: 0.62 }, { freq: 261.63, dur: 0.62 },
-  { freq: 392.00, dur: 0.62 }, { freq: 349.23, dur: 1.1 },
-  { freq: 261.63, dur: 0.32 }, { freq: 261.63, dur: 0.32 },
-  { freq: 523.25, dur: 0.62 }, { freq: 440.00, dur: 0.62 },
-  { freq: 349.23, dur: 0.62 }, { freq: 329.63, dur: 0.62 },
-  { freq: 293.66, dur: 1.0 },
-  { freq: 466.16, dur: 0.32 }, { freq: 466.16, dur: 0.32 },
-  { freq: 440.00, dur: 0.62 }, { freq: 349.23, dur: 0.62 },
-  { freq: 392.00, dur: 0.62 }, { freq: 349.23, dur: 1.2 }
-];
-
-function getSongAudioElement() {
-  if (!songAudioEl) {
-    songAudioEl = document.getElementById("birthdaySongAudio");
-  }
-  if (songAudioEl && !songListenersAttached) {
-    songListenersAttached = true;
-    if (!songAudioEl.getAttribute("src")) {
-      songAudioEl.src = BIRTHDAY_SONG_SRC;
-    }
-    songAudioEl.addEventListener("play", () => {
-      isPlayingMelody = true;
-      const icon = document.getElementById("musicIcon");
-      if (icon) icon.textContent = "🔊";
-    });
-    songAudioEl.addEventListener("pause", () => {
-      isPlayingMelody = false;
-      const icon = document.getElementById("musicIcon");
-      if (icon) icon.textContent = "🎵";
-    });
-    songAudioEl.addEventListener("ended", () => {
-      isPlayingMelody = false;
-      const icon = document.getElementById("musicIcon");
-      if (icon) icon.textContent = "🎵";
-    });
-  }
-  return songAudioEl;
+:root {
+  --bg-cream: #fdf8f3;
+  --bg-paper: #fffdf9;
+  --ink-dark: #2f2523;
+  --ink-muted: #6d5c58;
+  --rose-primary: #d95d78;
+  --rose-deep: #b8425c;
+  --rose-soft: #fce8ed;
+  --gold-accent: #e5a93c;
+  --sage-soft: #e6f2ea;
+  --butter-soft: #fff5d6;
+  --lavender-soft: #efe9fa;
+  --shadow-polaroid: 0 12px 28px rgba(47, 37, 35, 0.12), 0 2px 6px rgba(47, 37, 35, 0.08);
+  --shadow-soft: 0 18px 40px rgba(84, 52, 58, 0.1);
+  --radius-card: 20px;
 }
 
-function playSynthFallbackMelody() {
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    isPlayingMelody = true;
-    const icon = document.getElementById("musicIcon");
-    if (icon) icon.textContent = "🔊";
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    let time = audioCtx.currentTime + 0.05;
-    BIRTHDAY_NOTES.forEach((note) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(note.freq, time);
-      gain.gain.setValueAtTime(0.001, time);
-      gain.gain.exponentialRampToValueAtTime(0.14, time + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + note.dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(time);
-      osc.stop(time + note.dur + 0.02);
-      time += note.dur * 0.92;
-    });
+html {
+  scroll-behavior: smooth;
+}
 
-    const totalMs = (time - audioCtx.currentTime) * 1000;
-    melodyTimer = setTimeout(() => {
-      isPlayingMelody = false;
-      const iconAfter = document.getElementById("musicIcon");
-      if (iconAfter) iconAfter.textContent = "🎵";
-    }, totalMs);
-  } catch {
-    isPlayingMelody = false;
+body {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(rgba(217, 93, 120, 0.08) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(229, 169, 60, 0.08) 1.2px, var(--bg-cream) 1.2px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  color: var(--ink-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: rgba(217, 93, 120, 0.16);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Ambient Floating Elements */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-item {
+  position: absolute;
+  bottom: -60px;
+  font-size: 1.5rem;
+  opacity: 0.45;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(24deg);
+    opacity: 0;
   }
 }
 
-function loadJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
+/* Confetti Canvas */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
 }
 
-function saveJSON(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Ignore storage quota errors
-  }
+/* Envelope Opening Screen */
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: radial-gradient(circle at top, #fff3f6 0%, #f9e6dc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
 }
 
-// Initialize Everything
-document.addEventListener("DOMContentLoaded", () => {
-  spawnAmbientBalloons();
-  applyProfileData();
-  setupThenNowSlider();
-  renderReasons();
-  renderGallery();
-  renderWishes();
-  setupEnvelopeReveal();
-  setupCakeInteractions();
-  setupTimeCapsule();
-  setupLightbox();
-  setupCustomizeModal();
-  setupWishForm();
-  setupConfettiCanvas();
-  setupMobileShareAndToast();
-});
-
-// Floating Ambient Icons
-function spawnAmbientBalloons() {
-  const container = document.getElementById("ambientBg");
-  const icons = ["🎈", "✨", "💖", "🎂", "🌸", "🎊"];
-  for (let i = 0; i < 16; i++) {
-    const el = document.createElement("span");
-    el.className = "floating-item";
-    el.textContent = icons[i % icons.length];
-    el.style.left = `${(i * 6.5) % 96}%`;
-    el.style.animationDuration = `${14 + (i % 7) * 2.5}s`;
-    el.style.animationDelay = `${-(i * 1.4)}s`;
-    container.appendChild(el);
-  }
+.envelope-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  pointer-events: none;
 }
 
-// Then vs. Now Comparison Slider
-function setupThenNowSlider() {
-  const range = document.getElementById("compareRange");
-  const overlay = document.getElementById("compareOverlay");
-  const divider = document.getElementById("compareDivider");
-  const thenImg = document.getElementById("compareThenImg");
-  const nowImg = document.getElementById("compareNowImg");
-  const thenLabel = document.getElementById("compareThenLabel");
-  const nowLabel = document.getElementById("compareNowLabel");
-  const caption = document.getElementById("compareCaption");
-  const pairBtns = document.querySelectorAll(".pair-btn");
-
-  const setPosition = (val) => {
-    const pct = Math.max(0, Math.min(100, Number(val)));
-    overlay.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    divider.style.left = `${pct}%`;
-  };
-
-  range.addEventListener("input", (e) => setPosition(e.target.value));
-
-  pairBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      pairBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-
-      const pair = THEN_NOW_PAIRS[Number(btn.dataset.pair)];
-      if (!pair) return;
-      thenImg.src = pair.thenSrc;
-      nowImg.src = pair.nowSrc;
-      thenLabel.textContent = pair.thenLabel;
-      nowLabel.textContent = pair.nowLabel;
-      caption.textContent = pair.caption;
-      range.value = 50;
-      setPosition(50);
-    });
-  });
-
-  setPosition(50);
+.envelope-wrapper {
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
 }
 
-// "21 Things We Love About Lexy" Flip Cards
-function renderReasons() {
-  const grid = document.getElementById("reasonsGrid");
-  grid.innerHTML = "";
-
-  savedReasons.forEach((text, index) => {
-    const num = index + 1;
-    const card = document.createElement("div");
-    card.className = "flip-card";
-    card.innerHTML = `
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <span class="reason-number">#${num}</span>
-          <span class="reason-tap-hint">Tap to Reveal 💖</span>
-        </div>
-        <div class="flip-card-back">
-          <span class="reason-badge-mini">Reason #${num} of 21</span>
-          <div class="reason-text" contenteditable="true" spellcheck="false" data-idx="${index}" title="Click to edit">${escapeHTML(text)}</div>
-        </div>
-      </div>
-    `;
-
-    card.addEventListener("click", (e) => {
-      if (e.target.classList.contains("reason-text") && card.classList.contains("flipped")) {
-        return;
-      }
-      card.classList.toggle("flipped");
-    });
-
-    const editable = card.querySelector(".reason-text");
-    editable.addEventListener("blur", () => {
-      const updated = editable.textContent.trim();
-      if (updated) {
-        savedReasons[index] = updated;
-        saveJSON(STORAGE_KEYS.reasons, savedReasons);
-      }
-    });
-    editable.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        editable.blur();
-      }
-    });
-
-    grid.appendChild(card);
-  });
-
-  document.getElementById("flipAllBtn").onclick = () => {
-    document.querySelectorAll(".flip-card").forEach((c, i) => {
-      setTimeout(() => c.classList.add("flipped"), i * 35);
-    });
-    launchConfetti(80);
-  };
-
-  document.getElementById("resetFlipBtn").onclick = () => {
-    document.querySelectorAll(".flip-card").forEach((c) => c.classList.remove("flipped"));
-  };
+.envelope-eyebrow {
+  font-family: "Caveat", cursive;
+  font-size: 1.75rem;
+  color: var(--rose-deep);
+  margin-bottom: 20px;
 }
 
-function getActiveLetter() {
-  return (
-    profileData.letters.find((l) => l.id === profileData.activeLetterId) ||
-    profileData.letters[0]
+.envelope {
+  position: relative;
+  width: 310px;
+  height: 205px;
+  margin: 0 auto 28px;
+  cursor: pointer;
+  perspective: 900px;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e89aa9;
+  border-radius: 14px;
+  box-shadow: 0 22px 45px rgba(145, 59, 77, 0.24);
+}
+
+.envelope-letter-preview {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  bottom: 14px;
+  background: #fffdf9;
+  border-radius: 10px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.envelope-letter-preview span {
+  font-family: "Caveat", cursive;
+  font-size: 1.55rem;
+  color: var(--ink-muted);
+}
+
+.envelope-letter-preview strong {
+  font-family: "Playfair Display", serif;
+  font-size: 1.45rem;
+  color: var(--rose-primary);
+}
+
+.envelope.opened .envelope-letter-preview {
+  transform: translateY(-76px);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f6b6c3 0%, #ee9aaa 100%);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 118px;
+  background: linear-gradient(180deg, #f3a4b4 0%, #e78a9d 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  z-index: 4;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d9536f, #9e2640);
+  color: #fff6e9;
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(120, 24, 45, 0.38);
+  border: 2px dashed rgba(255, 240, 220, 0.45);
+  z-index: 5;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.envelope.opened .wax-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.7);
+}
+
+.open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--rose-primary);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(217, 93, 120, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.open-btn:hover {
+  background: var(--rose-deep);
+  transform: translateY(-2px);
+}
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(217, 93, 120, 0.14);
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--rose-deep);
+}
+
+.brand-badge {
+  font-size: 1.35rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--rose-primary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(217, 93, 120, 0.25);
+  background: #fff;
+  color: var(--ink-dark);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: var(--rose-soft);
+}
+
+.icon-btn.primary-pill {
+  background: var(--rose-primary);
+  color: #fff;
+  border-color: var(--rose-primary);
+}
+
+.icon-btn.primary-pill:hover {
+  background: var(--rose-deep);
+}
+
+/* Main Scrapbook Layout */
+.scrapbook-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 68px;
+}
+
+/* Hero Section */
+.hero-card {
+  position: relative;
+  background: var(--bg-paper);
+  border-radius: 26px;
+  padding: 52px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(217, 93, 120, 0.14);
+}
+
+.washi-tape {
+  position: absolute;
+  width: 120px;
+  height: 30px;
+  background: rgba(242, 166, 182, 0.55);
+  border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tape-top-left {
+  top: -12px;
+  left: 28px;
+  transform: rotate(-8deg);
+}
+
+.tape-top-right {
+  top: -12px;
+  right: 28px;
+  transform: rotate(7deg);
+  background: rgba(235, 195, 108, 0.55);
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--ink-dark);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.rose-btn {
+  background: var(--rose-primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(217, 93, 120, 0.28);
+}
+
+.rose-btn:hover {
+  background: var(--rose-deep);
+}
+
+.cream-btn {
+  background: var(--butter-soft);
+  color: var(--ink-dark);
+  border: 1px solid rgba(229, 169, 60, 0.35);
+}
+
+.cream-btn:hover {
+  background: #ffecb3;
+}
+
+/* Handwritten Letter Sheet */
+.letter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.letter-tab-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 93, 120, 0.25);
+  background: #fff;
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.letter-tab-btn:hover {
+  background: var(--rose-soft);
+}
+
+.letter-tab-btn.active {
+  background: var(--rose-primary);
+  color: #fff;
+  border-color: var(--rose-primary);
+  box-shadow: 0 6px 16px rgba(217, 93, 120, 0.25);
+}
+
+.paper-sheet {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  background: #fffefb;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 33px,
+    rgba(217, 93, 120, 0.11) 34px
   );
+  padding: 44px 36px 40px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-polaroid);
+  border: 1px solid rgba(217, 93, 120, 0.15);
 }
 
-// Apply Header & Handwritten Letters From Multiple People
-function applyProfileData() {
-  document.getElementById("topbarTitle").textContent = profileData.heroTitle;
-  document.getElementById("heroTitle").textContent = profileData.heroTitle;
-  document.getElementById("heroBadge").textContent = profileData.heroBadge;
-
-  const tabsContainer = document.getElementById("letterTabs");
-  if (tabsContainer) {
-    tabsContainer.innerHTML = "";
-    profileData.letters.forEach((letter) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `letter-tab-btn${letter.id === profileData.activeLetterId ? " active" : ""}`;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", letter.id === profileData.activeLetterId ? "true" : "false");
-      btn.textContent = letter.sender;
-      btn.addEventListener("click", () => {
-        profileData.activeLetterId = letter.id;
-        saveJSON(STORAGE_KEYS.profile, profileData);
-        applyProfileData();
-      });
-      tabsContainer.appendChild(btn);
-    });
-  }
-
-  const active = getActiveLetter();
-  document.getElementById("letterDate").textContent = active.dateLabel || "December 14, 2026 • Turning 21!";
-  document.getElementById("letterGreeting").textContent = active.greeting || "Dearest Sizzy Lexy,";
-
-  const letterBody = document.getElementById("letterBody");
-  const paragraphs = (active.body || "").split(/\n\s*\n/).filter(Boolean);
-  const pHtml = paragraphs.map((text) => `<p>${escapeHTML(text)}</p>`).join("");
-  const lead = active.signoffLead || "Cheers to more memories and an amazing year ahead!";
-  letterBody.innerHTML = `${pHtml}<p class="letter-signoff">${escapeHTML(lead)}<br /><strong id="letterSignature">${escapeHTML(active.signature)}</strong></p>`;
+.paper-pin {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
 }
 
-// Render Polaroid Wall & 35mm Film Strip
-function renderGallery() {
-  const polaroidGrid = document.getElementById("polaroidGrid");
-  const filmTrack = document.getElementById("filmFramesTrack");
-  polaroidGrid.innerHTML = "";
-  filmTrack.innerHTML = "";
-  allGalleryItems = [];
-
-  POLAROID_PHOTOS.forEach((item) => {
-    const caption = savedCaptions[item.id] || item.defaultCaption;
-    const galleryIndex = allGalleryItems.length;
-    allGalleryItems.push({ id: item.id, src: item.src, caption });
-
-    const card = document.createElement("article");
-    card.className = "polaroid-card";
-    card.style.setProperty("--tilt", item.tilt);
-    card.innerHTML = `
-      <div class="polaroid-tape" aria-hidden="true"></div>
-      <div class="polaroid-photo-wrap" data-index="${galleryIndex}">
-        <img src="${item.src}" alt="${escapeHTML(caption)}" loading="lazy" />
-      </div>
-      <div class="polaroid-caption" contenteditable="true" spellcheck="false" data-id="${item.id}" title="Click to edit caption">${escapeHTML(caption)}</div>
-    `;
-    polaroidGrid.appendChild(card);
-  });
-
-  FILM_PHOTOS.forEach((item) => {
-    const caption = savedCaptions[item.id] || item.defaultCaption;
-    const galleryIndex = allGalleryItems.length;
-    allGalleryItems.push({ id: item.id, src: item.src, caption });
-
-    const frame = document.createElement("article");
-    frame.className = "film-frame";
-    frame.dataset.index = galleryIndex;
-    frame.innerHTML = `
-      <img src="${item.src}" alt="${escapeHTML(caption)}" loading="lazy" />
-      <div class="film-frame-meta">
-        <span>${item.frameLabel}</span>
-        <span>35MM</span>
-      </div>
-    `;
-    filmTrack.appendChild(frame);
-  });
-
-  // Inline Caption Editing
-  document.querySelectorAll(".polaroid-caption").forEach((el) => {
-    el.addEventListener("blur", () => {
-      const id = el.dataset.id;
-      const newText = el.textContent.trim();
-      if (newText) {
-        savedCaptions[id] = newText;
-        saveJSON(STORAGE_KEYS.captions, savedCaptions);
-        const target = allGalleryItems.find((g) => g.id === id);
-        if (target) target.caption = newText;
-      }
-    });
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        el.blur();
-      }
-    });
-  });
-
-  // Lightbox Triggers
-  document.querySelectorAll(".polaroid-photo-wrap, .film-frame").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      openLightbox(Number(trigger.dataset.index));
-    });
-  });
+.letter-date {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rose-primary);
+  margin-bottom: 6px;
 }
 
-// Envelope Reveal Interaction
-function setupEnvelopeReveal() {
-  const screen = document.getElementById("envelopeScreen");
-  const envelope = document.getElementById("envelopeCard");
-  const openBtn = document.getElementById("openEnvelopeBtn");
-
-  const reveal = () => {
-    envelope.classList.add("opened");
-    launchConfetti(140);
-    playBirthdayMelody();
-    setTimeout(() => {
-      screen.classList.add("hidden");
-    }, 950);
-  };
-
-  envelope.addEventListener("click", reveal);
-  openBtn.addEventListener("click", reveal);
-  envelope.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      reveal();
-    }
-  });
-
-  document.getElementById("celebrateBurstBtn").addEventListener("click", () => {
-    launchConfetti(130);
-    playChime();
-  });
-
-  document.getElementById("musicToggleBtn").addEventListener("click", () => {
-    if (isPlayingMelody) {
-      stopBirthdayMelody();
-    } else {
-      playBirthdayMelody();
-    }
-  });
+.letter-greeting {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  color: var(--ink-dark);
+  margin-bottom: 14px;
 }
 
-// Play "Happy Birthday" by JJ Heller (with synth fallback if audio file is not yet added)
-function playBirthdayMelody() {
-  if (isPlayingMelody) return;
-  const audioEl = getSongAudioElement();
-  if (audioEl && audioEl.src) {
-    audioEl
-      .play()
-      .then(() => {
-        isPlayingMelody = true;
-        const icon = document.getElementById("musicIcon");
-        if (icon) icon.textContent = "🔊";
-      })
-      .catch(() => {
-        playSynthFallbackMelody();
-      });
-    return;
-  }
-  playSynthFallbackMelody();
+.section-heading {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  color: var(--ink-dark);
+  margin-bottom: 14px;
 }
 
-function stopBirthdayMelody() {
-  isPlayingMelody = false;
-  clearTimeout(melodyTimer);
-  const icon = document.getElementById("musicIcon");
-  if (icon) icon.textContent = "🎵";
-  const audioEl = getSongAudioElement();
-  if (audioEl) {
-    audioEl.pause();
-  }
-  if (audioCtx) {
-    audioCtx.close().catch(() => {});
-    audioCtx = null;
-  }
+.letter-body p {
+  font-family: "Caveat", cursive;
+  font-size: 1.62rem;
+  line-height: 1.48;
+  color: #382c2a;
+  margin-bottom: 18px;
 }
 
-function playChime() {
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    let t = audioCtx.currentTime;
-    notes.forEach((freq) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.08, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.36);
-      t += 0.08;
-    });
-  } catch {
-    // Ignore audio restrictions
-  }
+.letter-signoff {
+  margin-top: 22px;
+  margin-bottom: 0 !important;
 }
 
-// Interactive Candles (Tap, Button, or Real Microphone Blow-Out)
-function setupCakeInteractions() {
-  const candles = document.querySelectorAll(".candle");
-  const statusText = document.getElementById("cakeStatusText");
-  const micBtn = document.getElementById("micBlowBtn");
-  const meterWrap = document.getElementById("micMeterWrap");
-  const meterFill = document.getElementById("micMeterFill");
-  const meterLabel = document.getElementById("micMeterLabel");
-
-  let micStream = null;
-  let micAudioCtx = null;
-  let micRafId = null;
-  let isListeningMic = false;
-  let blowHoldFrames = 0;
-
-  const stopMicListening = () => {
-    isListeningMic = false;
-    blowHoldFrames = 0;
-    if (micRafId) {
-      cancelAnimationFrame(micRafId);
-      micRafId = null;
-    }
-    if (micStream) {
-      micStream.getTracks().forEach((t) => t.stop());
-      micStream = null;
-    }
-    if (micAudioCtx) {
-      micAudioCtx.close().catch(() => {});
-      micAudioCtx = null;
-    }
-    micBtn.classList.remove("listening");
-    micBtn.textContent = "🎙️ Use Mic to Blow";
-    meterWrap.classList.remove("active");
-    meterFill.style.width = "0%";
-  };
-
-  const checkAllOut = () => {
-    const outCount = document.querySelectorAll(".candle.out").length;
-    if (outCount === candles.length) {
-      statusText.textContent = "🎉 Wish made! Cheers to 21 — may every dream come true, Sizzy Lexy!";
-      stopMicListening();
-      launchConfetti(160);
-      playChime();
-    } else {
-      statusText.textContent = `${candles.length - outCount} candle(s) still lit — tap a flame or blow them out!`;
-    }
-  };
-
-  const blowOutSequentially = () => {
-    candles.forEach((candle, i) => {
-      setTimeout(() => {
-        if (!candle.classList.contains("out")) {
-          candle.classList.add("out");
-        }
-        if (i === candles.length - 1) checkAllOut();
-      }, i * 160);
-    });
-  };
-
-  candles.forEach((candle) => {
-    const flame = candle.querySelector(".flame");
-    flame.addEventListener("click", () => {
-      candle.classList.add("out");
-      checkAllOut();
-    });
-  });
-
-  document.getElementById("blowCandlesBtn").addEventListener("click", blowOutSequentially);
-
-  document.getElementById("relightCandlesBtn").addEventListener("click", () => {
-    candles.forEach((candle) => candle.classList.remove("out"));
-    statusText.textContent = "Tap each flame, use your mic, or hit the button below to blow out your 21 candles";
-  });
-
-  micBtn.addEventListener("click", async () => {
-    if (isListeningMic) {
-      stopMicListening();
-      return;
-    }
-
-    if (document.querySelectorAll(".candle.out").length === candles.length) {
-      candles.forEach((candle) => candle.classList.remove("out"));
-    }
-
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      statusText.textContent = "Microphone access isn't supported in this browser—use the Blow Out button!";
-      return;
-    }
-
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const source = micAudioCtx.createMediaStreamSource(micStream);
-      const analyser = micAudioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      source.connect(analyser);
-
-      const dataArray = new Uint8Array(analyser.frequencyBinCount);
-      isListeningMic = true;
-      micBtn.classList.add("listening");
-      micBtn.textContent = "⏹️ Stop Mic";
-      meterWrap.classList.add("active");
-      meterLabel.textContent = "Listening... blow air into your mic! 💨";
-
-      const monitorVolume = () => {
-        if (!isListeningMic) return;
-        analyser.getByteTimeDomainData(dataArray);
-
-        let sumSquares = 0;
-        for (let i = 0; i < dataArray.length; i++) {
-          const normalized = (dataArray[i] - 128) / 128;
-          sumSquares += normalized * normalized;
-        }
-        const rms = Math.sqrt(sumSquares / dataArray.length);
-        const levelPct = Math.min(100, Math.round(rms * 380));
-        meterFill.style.width = `${levelPct}%`;
-
-        if (rms > 0.14) {
-          blowHoldFrames++;
-          if (blowHoldFrames >= 5) {
-            blowOutSequentially();
-            return;
-          }
-        } else {
-          blowHoldFrames = Math.max(0, blowHoldFrames - 1);
-        }
-
-        micRafId = requestAnimationFrame(monitorVolume);
-      };
-
-      monitorVolume();
-    } catch {
-      stopMicListening();
-      statusText.textContent = "Mic permission was blocked—tap the flames or use 'Blow Out Candles' instead!";
-    }
-  });
+/* Section Headers */
+.section-title-wrap {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
-// Time Capsule For 22
-function setupTimeCapsule() {
-  const form = document.getElementById("capsuleForm");
-  const sealedView = document.getElementById("capsuleSealedView");
-  const sealedMeta = document.getElementById("capsuleSealedMeta");
-  const countdownEl = document.getElementById("capsuleCountdown");
-  const peekBox = document.getElementById("capsulePeekBox");
-  const peekMood = document.getElementById("capsulePeekMood");
-  const peekText = document.getElementById("capsulePeekText");
-  const togglePeekBtn = document.getElementById("togglePeekCapsuleBtn");
-  const editBtn = document.getElementById("editCapsuleBtn");
-
-  let capsuleData = loadJSON(STORAGE_KEYS.capsule, null);
-
-  const getCountdownText = () => {
-    const target = new Date("2027-12-14T00:00:00");
-    const now = new Date();
-    const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-    if (diffDays <= 0) return "🎉 It's December 14, 2027 — Ready to open!";
-    return `🗓️ ${diffDays} day${diffDays === 1 ? "" : "s"} until Chapter 22`;
-  };
-
-  const renderCapsuleState = () => {
-    if (capsuleData && capsuleData.message) {
-      form.hidden = true;
-      sealedView.hidden = false;
-      sealedMeta.textContent = `Sealed on ${capsuleData.sealedDate || "December 14, 2026"}`;
-      countdownEl.textContent = getCountdownText();
-      peekMood.textContent = capsuleData.mood
-        ? `Mood at 21: ${capsuleData.mood}`
-        : "Mood at 21: Stepping into Chapter 21 ✨";
-      peekText.textContent = capsuleData.message;
-      peekBox.hidden = true;
-      togglePeekBtn.textContent = "👁️ Peek Inside";
-    } else {
-      form.hidden = false;
-      sealedView.hidden = true;
-    }
-  };
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const message = document.getElementById("capsuleMessage").value.trim();
-    const mood = document.getElementById("capsuleMood").value.trim();
-    if (!message) return;
-
-    const todayStr = new Date().toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    });
-
-    capsuleData = {
-      message,
-      mood,
-      sealedDate: todayStr
-    };
-    saveJSON(STORAGE_KEYS.capsule, capsuleData);
-    renderCapsuleState();
-    launchConfetti(100);
-    playChime();
-  });
-
-  togglePeekBtn.addEventListener("click", () => {
-    const isHidden = peekBox.hidden;
-    peekBox.hidden = !isHidden;
-    togglePeekBtn.textContent = isHidden ? "🙈 Hide Note" : "👁️ Peek Inside";
-  });
-
-  editBtn.addEventListener("click", () => {
-    if (capsuleData) {
-      document.getElementById("capsuleMessage").value = capsuleData.message || "";
-      document.getElementById("capsuleMood").value = capsuleData.mood || "";
-    }
-    form.hidden = false;
-    sealedView.hidden = true;
-  });
-
-  renderCapsuleState();
+.section-kicker {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rose-primary);
+  margin-bottom: 6px;
 }
 
-// Lightbox Viewer (with Touch Swipe Support)
-function setupLightbox() {
-  const modal = document.getElementById("lightboxModal");
-  const card = modal.querySelector(".lightbox-card");
+.section-hint {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
 
-  document.getElementById("closeLightboxBtn").addEventListener("click", () => modal.classList.remove("active"));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("active");
-  });
+/* Then vs. Now Comparison Slider */
+.then-now-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
 
-  const showPrev = () => {
-    currentLightboxIndex = (currentLightboxIndex - 1 + allGalleryItems.length) % allGalleryItems.length;
-    updateLightboxContent();
-  };
+.pair-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 93, 120, 0.25);
+  background: #fff;
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
 
-  const showNext = () => {
-    currentLightboxIndex = (currentLightboxIndex + 1) % allGalleryItems.length;
-    updateLightboxContent();
-  };
+.pair-btn.active {
+  background: var(--rose-primary);
+  color: #fff;
+  border-color: var(--rose-primary);
+  box-shadow: 0 6px 16px rgba(217, 93, 120, 0.25);
+}
 
-  document.getElementById("prevPhotoBtn").addEventListener("click", showPrev);
-  document.getElementById("nextPhotoBtn").addEventListener("click", showNext);
+.compare-frame {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 16px 16px 22px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-polaroid);
+}
 
-  let touchStartX = 0;
-  let touchStartY = 0;
-  card.addEventListener(
-    "touchstart",
-    (e) => {
-      if (!e.touches || e.touches.length === 0) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    },
-    { passive: true }
+.compare-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  user-select: none;
+  background: #f2ebe6;
+  touch-action: pan-y;
+}
+
+.compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.compare-overlay {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+}
+
+.compare-badge {
+  position: absolute;
+  top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.badge-then {
+  left: 14px;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--ink-dark);
+}
+
+.badge-now {
+  right: 14px;
+  background: var(--rose-primary);
+  color: #fff;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--rose-primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+  touch-action: pan-y;
+}
+
+.compare-caption {
+  margin-top: 14px;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.55rem;
+  color: var(--ink-dark);
+}
+
+/* "21 Things We Love About Lexy" Flip Cards */
+.reasons-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.flip-card {
+  height: 178px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(47, 37, 35, 0.09);
+}
+
+.flip-card-front {
+  background: linear-gradient(145deg, #fffdf9 0%, #fce8ed 100%);
+  border: 2px solid rgba(217, 93, 120, 0.22);
+}
+
+.flip-card:nth-child(even) .flip-card-front {
+  background: linear-gradient(145deg, #fffdf9 0%, #fff5d6 100%);
+  border-color: rgba(229, 169, 60, 0.28);
+}
+
+.flip-card:nth-child(3n) .flip-card-front {
+  background: linear-gradient(145deg, #fffdf9 0%, #e6f2ea 100%);
+  border-color: rgba(116, 198, 157, 0.3);
+}
+
+.reason-number {
+  font-family: "Playfair Display", serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--rose-primary);
+  line-height: 1;
+}
+
+.reason-tap-hint {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.flip-card-back {
+  background: #fff;
+  border: 2px solid var(--rose-primary);
+  transform: rotateY(180deg);
+}
+
+.reason-badge-mini {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--rose-primary);
+  margin-bottom: 6px;
+}
+
+.reason-text {
+  font-family: "Caveat", cursive;
+  font-size: 1.38rem;
+  line-height: 1.25;
+  color: var(--ink-dark);
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.reason-text:focus {
+  background: #fdf2f4;
+  outline: 1px dashed var(--rose-primary);
+}
+
+/* Polaroid Grid */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  align-items: start;
+}
+
+.polaroid-card {
+  position: relative;
+  background: #fff;
+  padding: 14px 14px 20px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 38px rgba(47, 37, 35, 0.18);
+  z-index: 5;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 86px;
+  height: 24px;
+  background: rgba(242, 166, 182, 0.62);
+  z-index: 2;
+}
+
+.polaroid-card:nth-child(even) .polaroid-tape {
+  background: rgba(169, 212, 186, 0.62);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.polaroid-card:nth-child(3n) .polaroid-tape {
+  background: rgba(238, 202, 122, 0.65);
+}
+
+.polaroid-photo-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f3ece7;
+  cursor: zoom-in;
+}
+
+.polaroid-photo-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: contrast(1.03) saturate(1.05);
+  transition: transform 0.35s ease;
+}
+
+.polaroid-card:hover .polaroid-photo-wrap img {
+  transform: scale(1.04);
+}
+
+.polaroid-caption {
+  margin-top: 14px;
+  font-family: "Caveat", cursive;
+  font-size: 1.48rem;
+  line-height: 1.25;
+  text-align: center;
+  color: #362927;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: text;
+  transition: background 0.2s ease;
+}
+
+.polaroid-caption:hover,
+.polaroid-caption:focus {
+  background: #fdf2f4;
+  outline: 1px dashed var(--rose-primary);
+}
+
+/* 35mm Film Strip */
+.film-strip-container {
+  background: #231f20;
+  border-radius: 16px;
+  padding: 14px 0;
+  box-shadow: 0 18px 36px rgba(25, 20, 21, 0.24);
+  overflow: hidden;
+}
+
+.film-sprockets {
+  height: 16px;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 14px,
+    #fdf8f3 14px,
+    #fdf8f3 26px,
+    transparent 26px,
+    transparent 40px
   );
-
-  card.addEventListener(
-    "touchend",
-    (e) => {
-      if (!e.changedTouches || e.changedTouches.length === 0) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx < 0) showNext();
-        else showPrev();
-      }
-    },
-    { passive: true }
-  );
-
-  document.addEventListener("keydown", (e) => {
-    if (!modal.classList.contains("active")) return;
-    if (e.key === "Escape") modal.classList.remove("active");
-    if (e.key === "ArrowLeft") {
-      currentLightboxIndex = (currentLightboxIndex - 1 + allGalleryItems.length) % allGalleryItems.length;
-      updateLightboxContent();
-    }
-    if (e.key === "ArrowRight") {
-      currentLightboxIndex = (currentLightboxIndex + 1) % allGalleryItems.length;
-      updateLightboxContent();
-    }
-  });
+  opacity: 0.85;
 }
 
-function openLightbox(index) {
-  currentLightboxIndex = index;
-  updateLightboxContent();
-  document.getElementById("lightboxModal").classList.add("active");
+.film-sprockets.top {
+  margin-bottom: 12px;
 }
 
-function updateLightboxContent() {
-  const item = allGalleryItems[currentLightboxIndex];
-  if (!item) return;
-  document.getElementById("lightboxImg").src = item.src;
-  document.getElementById("lightboxCaption").textContent = item.caption;
+.film-sprockets.bottom {
+  margin-top: 12px;
 }
 
-// Customize Modal
-function setupCustomizeModal() {
-  const modal = document.getElementById("customizeModal");
-  const openBtn = document.getElementById("customizeBtn");
-  const closeBtn = document.getElementById("closeCustomizeBtn");
-  const resetBtn = document.getElementById("resetCustomizeBtn");
-  const form = document.getElementById("customizeForm");
-
-  openBtn.addEventListener("click", () => {
-    const active = getActiveLetter();
-    document.getElementById("inputLetterSender").value = active.sender;
-    document.getElementById("inputLetterGreeting").value = active.greeting;
-    document.getElementById("inputHeroTitle").value = profileData.heroTitle;
-    document.getElementById("inputHeroBadge").value = profileData.heroBadge;
-    document.getElementById("inputLetterText").value = active.body;
-    document.getElementById("inputSignature").value = active.signature;
-    modal.classList.add("active");
-  });
-
-  closeBtn.addEventListener("click", () => modal.classList.remove("active"));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("active");
-  });
-
-  resetBtn.addEventListener("click", () => {
-    profileData = {
-      ...DEFAULT_PROFILE,
-      letters: DEFAULT_LETTERS.map((l) => ({ ...l })),
-      activeLetterId: DEFAULT_LETTERS[0].id
-    };
-    saveJSON(STORAGE_KEYS.profile, profileData);
-    applyProfileData();
-    modal.classList.remove("active");
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const activeIdx = profileData.letters.findIndex((l) => l.id === profileData.activeLetterId);
-    const idx = activeIdx >= 0 ? activeIdx : 0;
-    const currentLetter = profileData.letters[idx];
-
-    profileData.heroTitle = document.getElementById("inputHeroTitle").value.trim() || DEFAULT_PROFILE.heroTitle;
-    profileData.heroBadge = document.getElementById("inputHeroBadge").value.trim() || DEFAULT_PROFILE.heroBadge;
-    profileData.letters[idx] = {
-      ...currentLetter,
-      sender: document.getElementById("inputLetterSender").value.trim() || currentLetter.sender,
-      greeting: document.getElementById("inputLetterGreeting").value.trim() || currentLetter.greeting,
-      body: document.getElementById("inputLetterText").value.trim() || currentLetter.body,
-      signature: document.getElementById("inputSignature").value.trim() || currentLetter.signature
-    };
-
-    saveJSON(STORAGE_KEYS.profile, profileData);
-    applyProfileData();
-    modal.classList.remove("active");
-    launchConfetti(80);
-  });
+.film-frames-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 0 18px;
 }
 
-// Guestbook Wishes Wall
-function renderWishes() {
-  const board = document.getElementById("wishesBoard");
-  board.innerHTML = "";
-  const tilts = ["-1.5deg", "1.4deg", "-0.8deg", "1.8deg"];
-
-  wishesList.forEach((wish, idx) => {
-    const note = document.createElement("article");
-    note.className = `sticky-note ${wish.color || "note-blush"}`;
-    note.style.setProperty("--note-tilt", tilts[idx % tilts.length]);
-    note.innerHTML = `
-      <p>“${escapeHTML(wish.message)}”</p>
-      <div class="sticky-note-author">— ${escapeHTML(wish.author)}</div>
-    `;
-    board.appendChild(note);
-  });
+.film-frame {
+  background: #141213;
+  border: 2px solid #3a3436;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-function setupWishForm() {
-  const form = document.getElementById("wishForm");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const author = document.getElementById("wishAuthor").value.trim();
-    const color = document.getElementById("wishColor").value;
-    const message = document.getElementById("wishMessage").value.trim();
-    if (!author || !message) return;
-
-    wishesList.unshift({ author, color, message });
-    saveJSON(STORAGE_KEYS.wishes, wishesList);
-    renderWishes();
-    form.reset();
-    launchConfetti(90);
-    playChime();
-  });
+.film-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-accent);
 }
 
-// Confetti Engine
-let confettiParticles = [];
-let confettiAnimId = null;
-
-function setupConfettiCanvas() {
-  const canvas = document.getElementById("confettiCanvas");
-  const resize = () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  };
-  resize();
-  window.addEventListener("resize", resize);
+.film-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
 }
 
-function launchConfetti(count = 100) {
-  const canvas = document.getElementById("confettiCanvas");
-  const ctx = canvas.getContext("2d");
-  const colors = ["#d95d78", "#f4b942", "#74c69d", "#9b87f5", "#ff8fab", "#ffd166"];
+.film-frame-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #e6c678;
+  font-weight: 700;
+}
 
-  for (let i = 0; i < count; i++) {
-    confettiParticles.push({
-      x: Math.random() * canvas.width,
-      y: -20 - Math.random() * 140,
-      w: 8 + Math.random() * 6,
-      h: 5 + Math.random() * 5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      vx: (Math.random() - 0.5) * 4,
-      vy: 2.5 + Math.random() * 4.5,
-      rot: Math.random() * 360,
-      vRot: (Math.random() - 0.5) * 10
-    });
+/* Interactive Birthday Cake */
+.cake-card {
+  background: var(--bg-paper);
+  border-radius: 26px;
+  padding: 44px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(217, 93, 120, 0.14);
+}
+
+.cake-stage {
+  margin: 34px auto 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.cake-illustration {
+  position: relative;
+  width: 280px;
+  padding-top: 64px;
+}
+
+.candles-row {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+  z-index: 4;
+}
+
+.candle {
+  position: relative;
+  width: 34px;
+  height: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flame {
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(circle at 50% 70%, #fff7b2 0%, #ffb703 55%, #fb5607 100%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow: 0 0 14px #ffb703, 0 0 28px rgba(251, 86, 7, 0.55);
+  cursor: pointer;
+  animation: flicker 0.9s infinite alternate ease-in-out;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.candle.out .flame {
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+
+.smoke {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(160, 150, 150, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle.out .smoke {
+  animation: smokeRise 1.2s ease-out forwards;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
   }
-
-  if (!confettiAnimId) {
-    const step = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      confettiParticles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      });
-      confettiParticles = confettiParticles.filter((p) => p.y < canvas.height + 30);
-      if (confettiParticles.length > 0) {
-        confettiAnimId = requestAnimationFrame(step);
-      } else {
-        confettiAnimId = null;
-      }
-    };
-    confettiAnimId = requestAnimationFrame(step);
+  100% {
+    transform: scale(1.08) rotate(3deg);
   }
 }
 
-function escapeHTML(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function showMobileToast(message) {
-  let toast = document.getElementById("mobileToast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "mobileToast";
-    toast.className = "mobile-toast";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
-    document.body.appendChild(toast);
+@keyframes smokeRise {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(0.8);
   }
-  toast.textContent = message;
-  toast.classList.add("visible");
-  clearTimeout(toast._hideTimer);
-  toast._hideTimer = setTimeout(() => {
-    toast.classList.remove("visible");
-  }, 2400);
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(2.1);
+  }
 }
 
-function setupMobileShareAndToast() {
-  const shareBtn = document.getElementById("shareScrapbookBtn");
-  if (!shareBtn) return;
+.wick {
+  width: 2px;
+  height: 6px;
+  background: #3a2e2c;
+}
 
-  shareBtn.addEventListener("click", async () => {
-    const shareUrl = window.location.href;
-    const shareTitle = document.title || "Happy 21st Birthday, Sizzy Lexy!";
-    const shareText = "Check out Sizzy Lexy's 21st Birthday Scrapbook!";
+.number-digit {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--rose-primary);
+  text-shadow:
+    0 2px 0 #fff,
+    0 4px 10px rgba(217, 93, 120, 0.35);
+  background: linear-gradient(180deg, #fffdf9 0%, #ffe3ea 100%);
+  border: 2px solid var(--rose-primary);
+  border-radius: 10px;
+  padding: 2px 8px 4px;
+  box-shadow: 0 4px 10px rgba(47, 37, 35, 0.14);
+}
 
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: shareTitle,
-          text: shareText,
-          url: shareUrl
-        });
-        return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
-    }
+.cake-top-tier {
+  position: relative;
+  width: 200px;
+  height: 68px;
+  margin: 0 auto;
+  background: #ffd6e0;
+  border-radius: 16px 16px 6px 6px;
+  box-shadow: inset 0 -6px 0 rgba(217, 93, 120, 0.18);
+  z-index: 3;
+}
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showMobileToast("Scrapbook link copied to clipboard!");
-        return;
-      } catch {
-        // Fallback below
-      }
-    }
+.frosting-drips {
+  display: flex;
+  justify-content: space-around;
+}
 
-    showMobileToast("Copy the link from your browser address bar to share!");
-  });
+.frosting-drips span {
+  width: 24px;
+  height: 22px;
+  background: #fffdf9;
+  border-radius: 0 0 14px 14px;
+}
+
+.cake-bottom-tier {
+  position: relative;
+  width: 256px;
+  height: 82px;
+  margin: -4px auto 0;
+  background: #f7a8b8;
+  border-radius: 16px 16px 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 -8px 0 rgba(184, 66, 92, 0.22);
+  z-index: 2;
+}
+
+.cake-ribbon {
+  background: #fffdf9;
+  color: var(--rose-deep);
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  padding: 2px 18px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cake-plate {
+  width: 292px;
+  height: 16px;
+  margin: 0 auto;
+  background: #e9dfd8;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(47, 37, 35, 0.14);
+}
+
+.cake-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Microphone Blow-Out Button & Meter */
+.mic-btn {
+  background: #fff;
+  color: var(--rose-deep);
+  border: 2px solid var(--rose-primary);
+}
+
+.mic-btn:hover {
+  background: var(--rose-soft);
+}
+
+.mic-btn.listening {
+  background: var(--rose-deep);
+  color: #fff;
+  animation: pulseMic 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseMic {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 93, 120, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(217, 93, 120, 0);
+  }
+}
+
+.mic-meter-wrap {
+  max-width: 340px;
+  margin: 18px auto 0;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mic-meter-wrap.active {
+  display: flex;
+}
+
+.mic-meter-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+}
+
+.mic-meter-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--rose-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 93, 120, 0.25);
+}
+
+.mic-meter-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-accent), var(--rose-primary));
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+/* Time Capsule For 22 */
+.capsule-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, #fffdf9 0%, #fff4f7 100%);
+  border: 2px dashed rgba(217, 93, 120, 0.35);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.capsule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.capsule-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.capsule-pill {
+  background: #fff;
+  border: 1px solid rgba(217, 93, 120, 0.22);
+  color: var(--rose-deep);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.capsule-label span {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-bottom: 8px;
+}
+
+.capsule-form textarea,
+.capsule-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(109, 92, 88, 0.25);
+  font-family: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: var(--ink-dark);
+}
+
+.capsule-form textarea {
+  font-family: "Caveat", cursive;
+  font-size: 1.52rem;
+  line-height: 1.4;
+}
+
+.capsule-form textarea:focus,
+.capsule-form input:focus {
+  outline: 2px solid rgba(217, 93, 120, 0.35);
+  border-color: var(--rose-primary);
+}
+
+.capsule-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.capsule-sealed-view {
+  text-align: center;
+  padding: 10px 6px;
+}
+
+.capsule-wax-emblem {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #e05a77, #9e2640);
+  color: #fff;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(158, 38, 64, 0.3);
+}
+
+.capsule-sealed-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.65rem;
+  color: var(--ink-dark);
+  margin-bottom: 4px;
+}
+
+.capsule-sealed-meta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.capsule-countdown {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--butter-soft);
+  color: var(--ink-dark);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.capsule-peek-box {
+  margin: 20px auto 0;
+  max-width: 580px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid rgba(217, 93, 120, 0.2);
+  box-shadow: 0 6px 16px rgba(47, 37, 35, 0.06);
+}
+
+.capsule-peek-mood {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--rose-primary);
+  margin-bottom: 8px;
+}
+
+.capsule-peek-text {
+  font-family: "Caveat", cursive;
+  font-size: 1.52rem;
+  line-height: 1.4;
+  color: var(--ink-dark);
+  white-space: pre-wrap;
+}
+
+.capsule-sealed-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Guestbook / Wishes Wall */
+.wishes-section {
+  text-align: center;
+}
+
+.wishes-section .wish-form,
+.wishes-section .wishes-board {
+  text-align: left;
+}
+
+.live-sync-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(217, 93, 120, 0.22);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #6b4c57;
+  box-shadow: 0 4px 12px rgba(217, 93, 120, 0.08);
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2ec4b6;
+  box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.6);
+  animation: livePulse 2s infinite;
+}
+
+.live-dot.cloud-connected {
+  background: #10b981;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(46, 196, 182, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0); }
+}
+
+.live-preview-wrap {
+  max-width: 560px;
+  margin: 0 auto 22px;
+  text-align: left;
+}
+
+.live-preview-note {
+  position: relative;
+  border: 2px dashed rgba(217, 93, 120, 0.45);
+  transform: rotate(-0.6deg);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.live-preview-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d95d78;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.wish-form {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  background: var(--bg-paper);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(217, 93, 120, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wish-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.wish-form input,
+.wish-form select,
+.wish-form textarea,
+.customize-form input,
+.customize-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(109, 92, 88, 0.25);
+  font-family: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: var(--ink-dark);
+}
+
+.wish-form input:focus,
+.wish-form select:focus,
+.wish-form textarea:focus {
+  outline: 2px solid rgba(217, 93, 120, 0.35);
+  border-color: var(--rose-primary);
+}
+
+.wishes-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.sticky-note {
+  position: relative;
+  padding: 22px 20px 18px;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(47, 37, 35, 0.1);
+  transform: rotate(var(--note-tilt, -1deg));
+  transition: transform 0.22s ease;
+}
+
+.sticky-note:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.sticky-note::before {
+  content: "📍";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+}
+
+.sticky-note.note-pop-in {
+  animation: notePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes notePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--note-tilt, 0deg));
+  }
+}
+
+.note-blush {
+  background: var(--rose-soft);
+}
+
+.note-butter {
+  background: var(--butter-soft);
+}
+
+.note-sage {
+  background: var(--sage-soft);
+}
+
+.note-lavender {
+  background: var(--lavender-soft);
+}
+
+.sticky-note p {
+  font-family: "Caveat", cursive;
+  font-size: 1.48rem;
+  line-height: 1.32;
+  color: var(--ink-dark);
+  margin-bottom: 12px;
+}
+
+.sticky-note-author {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+/* Modals (Lightbox & Customize) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(26, 20, 21, 0.82);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.lightbox-card {
+  position: relative;
+  max-width: 860px;
+  width: 100%;
+  background: #fff;
+  padding: 16px 16px 22px;
+  border-radius: 14px;
+  text-align: center;
+  touch-action: pan-y;
+}
+
+.lightbox-figure img {
+  max-height: 72vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-figure figcaption {
+  margin-top: 14px;
+  font-family: "Caveat", cursive;
+  font-size: 1.75rem;
+  color: var(--ink-dark);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(47, 37, 35, 0.1);
+  color: var(--ink-dark);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-dark);
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.lightbox-nav.prev {
+  left: -14px;
+}
+
+.lightbox-nav.next {
+  right: -14px;
+}
+
+.customize-card {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  background: var(--bg-paper);
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.customize-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.customize-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.customize-form label span {
+  display: block;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+  color: var(--ink-muted);
+}
+
+.customize-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.scrapbook-footer {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+/* Mobile Dock & Toast */
+.mobile-bottom-dock {
+  display: none;
+}
+
+.mobile-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(47, 37, 35, 0.94);
+  color: #fffdf9;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 980;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+}
+
+.mobile-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .icon-btn .btn-label {
+    display: none;
+  }
+
+  .icon-btn {
+    padding: 8px 11px;
+    min-height: 38px;
+  }
+
+  .scrapbook-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .scrapbook-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 250;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    background: rgba(255, 253, 249, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(217, 93, 120, 0.22);
+    border-radius: 20px;
+    padding: 6px 6px;
+    box-shadow: 0 12px 28px rgba(47, 37, 35, 0.16);
+  }
+
+  .dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 5px 2px;
+    border-radius: 14px;
+    min-height: 44px;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .dock-item span:first-child {
+    font-size: 1.05rem;
+    line-height: 1.1;
+  }
+
+  .dock-item:active {
+    background: var(--rose-soft);
+    color: var(--rose-deep);
+  }
+
+  .mobile-toast {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 680px) {
+  .wish-inputs {
+    grid-template-columns: 1fr;
+  }
+  .capsule-bottom-row {
+    grid-template-columns: 1fr;
+  }
+  .paper-sheet {
+    padding: 36px 22px 30px;
+  }
+  .lightbox-nav.prev {
+    left: 8px;
+  }
+  .lightbox-nav.next {
+    right: 8px;
+  }
 }
