@@ -988,7 +988,7 @@ body {
   transition: width 0.08s linear;
 }
 
-/* Time Capsule For 22 */
+/* Shared Time Capsule Vault For 22 */
 .capsule-card {
   max-width: 720px;
   margin: 0 auto;
@@ -1019,6 +1019,12 @@ body {
   font-weight: 800;
   padding: 5px 12px;
   border-radius: 999px;
+}
+
+.capsule-top-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .capsule-label span {
@@ -1054,88 +1060,217 @@ body {
   border-color: var(--rose-primary);
 }
 
-.capsule-bottom-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: center;
+.capsule-submit-row {
+  display: flex;
+  justify-content: flex-end;
 }
 
-.capsule-sealed-view {
+.capsules-vault-wrap {
+  margin-top: 34px;
+}
+
+.capsules-vault-header {
   text-align: center;
-  padding: 10px 6px;
+  margin-bottom: 20px;
 }
 
-.capsule-wax-emblem {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 14px;
+.vault-count-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--butter-soft);
+  border: 1px solid rgba(229, 169, 60, 0.35);
+  color: var(--ink-dark);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.capsules-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.sealed-capsule-item {
+  position: relative;
+  background: var(--bg-paper);
+  border: 1.5px solid rgba(217, 93, 120, 0.24);
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 12px 26px rgba(47, 37, 35, 0.08);
+  transition: transform 0.22s ease;
+}
+
+.sealed-capsule-item:hover {
+  transform: translateY(-4px);
+}
+
+.sealed-capsule-item.capsule-pop-in {
+  animation: notePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capsule-item-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-right: 26px;
+}
+
+.capsule-mini-seal {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #e05a77, #9e2640);
   color: #fff;
-  font-size: 1.75rem;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(158, 38, 64, 0.3);
+  box-shadow: 0 5px 12px rgba(158, 38, 64, 0.28);
 }
 
-.capsule-sealed-title {
+.capsule-item-author {
   font-family: "Playfair Display", serif;
-  font-size: 1.65rem;
+  font-size: 1.1rem;
+  font-weight: 800;
   color: var(--ink-dark);
-  margin-bottom: 4px;
+  line-height: 1.25;
 }
 
-.capsule-sealed-meta {
-  font-size: 0.9rem;
+.capsule-item-date {
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--ink-muted);
 }
 
-.capsule-countdown {
+.capsule-item-mood {
   display: inline-block;
-  margin-top: 10px;
-  padding: 6px 16px;
+  margin-bottom: 10px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--butter-soft);
-  color: var(--ink-dark);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  font-size: 0.78rem;
   font-weight: 800;
-  font-size: 0.88rem;
 }
 
-.capsule-peek-box {
-  margin: 20px auto 0;
-  max-width: 580px;
+.capsule-item-locked-box {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fdf6f8,
+    #fdf6f8 10px,
+    #fffdf9 10px,
+    #fffdf9 20px
+  );
+  border: 1px dashed rgba(217, 93, 120, 0.32);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.capsule-passcode-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.capsule-passcode-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(109, 92, 88, 0.28);
   background: #fff;
-  border-radius: 16px;
-  padding: 20px;
-  text-align: left;
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+
+.capsule-passcode-input:focus {
+  outline: 2px solid rgba(217, 93, 120, 0.35);
+  border-color: var(--rose-primary);
+}
+
+.capsule-passcode-error {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.capsule-item-message-box {
+  background: #fff;
   border: 1px solid rgba(217, 93, 120, 0.2);
-  box-shadow: 0 6px 16px rgba(47, 37, 35, 0.06);
-}
-
-.capsule-peek-mood {
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: var(--rose-primary);
-  margin-bottom: 8px;
-}
-
-.capsule-peek-text {
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
   font-family: "Caveat", cursive;
-  font-size: 1.52rem;
-  line-height: 1.4;
+  font-size: 1.42rem;
+  line-height: 1.38;
   color: var(--ink-dark);
   white-space: pre-wrap;
+  max-height: 260px;
+  overflow-y: auto;
 }
 
-.capsule-sealed-actions {
-  margin-top: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+.capsule-peek-toggle {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 169, 60, 0.4);
+  background: var(--butter-soft);
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.capsule-peek-toggle:hover {
+  background: #ffecb3;
+}
+
+.capsule-lock-btn {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 93, 120, 0.28);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.capsule-item-delete {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(47, 37, 35, 0.08);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.capsule-item-delete:hover {
+  background: rgba(184, 66, 92, 0.18);
+  color: var(--rose-deep);
 }
 
 /* Guestbook / Wishes Wall */
@@ -1575,10 +1710,8 @@ body {
 }
 
 @media (max-width: 680px) {
-  .wish-inputs {
-    grid-template-columns: 1fr;
-  }
-  .capsule-bottom-row {
+  .wish-inputs,
+  .capsule-top-inputs {
     grid-template-columns: 1fr;
   }
   .lightbox-nav.prev {
