@@ -183,59 +183,62 @@
       </div>
     </section>
 
-    <!-- Time Capsule Message for 22 -->
+    <!-- Shared Time Capsule Vault For 22 -->
     <section class="capsule-section" id="timeCapsuleSection">
       <div class="section-title-wrap">
         <span class="section-kicker">⏳ Future Lexy Vault</span>
         <h2 class="section-heading">Time Capsule For Your 22nd Birthday</h2>
-        <p class="section-hint">Write a secret letter, goal, or prediction to your 22-year-old self and seal it until December 14, 2027</p>
+        <p class="section-hint">Write a secret letter to 22-year-old Lexy—sealed with a passcode so no one can open it before December 14, 2027</p>
       </div>
 
       <div class="capsule-card" id="capsuleCard">
-        <!-- Unsealed Form View -->
         <form class="capsule-form" id="capsuleForm">
           <div class="capsule-badge-row">
             <span class="capsule-pill">📅 Opens: December 14, 2027</span>
-            <span class="capsule-pill">🔒 Saved in Browser Vault</span>
+            <span class="capsule-pill">🔑 Passcode Protected</span>
+            <span class="capsule-pill" id="capsuleCountdown">🗓️ Countdown loading...</span>
+            <span class="capsule-pill" id="capsuleSyncPill">☁️ Shared Vault Ready</span>
           </div>
+
+          <div class="capsule-top-inputs">
+            <input
+              type="text"
+              id="capsuleAuthor"
+              placeholder="From (e.g., Lexy at 21, Your Sizzy...)"
+              maxlength="50"
+              required
+            />
+            <input
+              type="text"
+              id="capsuleMood"
+              placeholder="Current mood / vibe (e.g., Grateful & hyped ✨)"
+              maxlength="80"
+            />
+          </div>
+
           <label class="capsule-label">
             <span>Dear 22-Year-Old Lexy,</span>
             <textarea
               id="capsuleMessage"
-              rows="5"
-              placeholder="Write your hopes for 21, favorite memories from today, or questions for yourself one year from now..."
-              maxlength="1200"
+              rows="4"
+              placeholder="Write your hopes for 21, favorite memories from today, or questions for one year from now..."
+              maxlength="2000"
               required
             ></textarea>
           </label>
-          <div class="capsule-bottom-row">
-            <input
-              type="text"
-              id="capsuleMood"
-              placeholder="Current mood / vibe at 21 (e.g., Grateful & hyped ✨)"
-              maxlength="80"
-            />
-            <button type="submit" class="action-btn rose-btn">🔐 Seal Time Capsule</button>
+
+          <div class="capsule-submit-row">
+            <button type="submit" class="action-btn rose-btn">🔐 Seal &amp; Drop Into Vault</button>
           </div>
         </form>
+      </div>
 
-        <!-- Sealed Vault View -->
-        <div class="capsule-sealed-view" id="capsuleSealedView" hidden>
-          <div class="capsule-wax-emblem" aria-hidden="true">⏳</div>
-          <h3 class="capsule-sealed-title">Sealed For December 14, 2027</h3>
-          <p class="capsule-sealed-meta" id="capsuleSealedMeta">Sealed on December 14, 2026</p>
-          <p class="capsule-countdown" id="capsuleCountdown"></p>
-
-          <div class="capsule-peek-box" id="capsulePeekBox" hidden>
-            <p class="capsule-peek-mood" id="capsulePeekMood"></p>
-            <p class="capsule-peek-text" id="capsulePeekText"></p>
-          </div>
-
-          <div class="capsule-sealed-actions">
-            <button type="button" class="action-btn cream-btn" id="togglePeekCapsuleBtn">👁️ Peek Inside</button>
-            <button type="button" class="action-btn cream-btn" id="editCapsuleBtn">✏️ Rewrite Capsule</button>
-          </div>
+      <!-- Piled Sealed Time Capsules Vault -->
+      <div class="capsules-vault-wrap" id="capsulesVaultWrap">
+        <div class="capsules-vault-header">
+          <span class="vault-count-badge" id="vaultCountBadge">⏳ 0 Sealed Capsules in Vault</span>
         </div>
+        <div class="capsules-vault-grid" id="capsulesVaultGrid"></div>
       </div>
     </section>
 
