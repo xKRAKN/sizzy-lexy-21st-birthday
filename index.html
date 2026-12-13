@@ -52,7 +52,6 @@
         <span class="brand-title" id="topbarTitle">Happy 21st Birthday, Sizzy Lexy!</span>
       </div>
       <nav class="nav-links" aria-label="Page sections">
-        <a href="#thenNowSection">Then &amp; Now</a>
         <a href="#reasonsSection">21 Reasons</a>
         <a href="#polaroidSection">Memories</a>
         <a href="#filmStripSection">Film Roll</a>
@@ -93,52 +92,6 @@
           <button class="action-btn rose-btn" id="celebrateBurstBtn">🎊 Shower Confetti</button>
           <a href="#cakeSection" class="action-btn cream-btn">🕯️ Blow Out 21 Candles</a>
         </div>
-      </div>
-    </section>
-
-    <!-- "Then vs. Now" Childhood Comparison Slider -->
-    <section class="then-now-section" id="thenNowSection">
-      <div class="section-title-wrap">
-        <span class="section-kicker">🕰️ Then vs. Now</span>
-        <h2 class="section-heading">From Baby Lexy to Chapter 21</h2>
-        <p class="section-hint">Drag the slider left and right to compare her throwback days with today</p>
-      </div>
-
-      <div class="then-now-switcher" role="tablist" aria-label="Choose comparison pair">
-        <button class="pair-btn active" data-pair="0" role="tab" aria-selected="true">🎄 Christmas Throwback vs. 21st Celebration</button>
-        <button class="pair-btn" data-pair="1" role="tab" aria-selected="false">🚗 Road-Trip Smile vs. Sizzy Selfie</button>
-      </div>
-
-      <div class="compare-frame">
-        <div class="compare-container" id="compareContainer">
-          <!-- "Now" Photo (Base Layer) -->
-          <img id="compareNowImg" src="images/photo-05.JPG" alt="Lexy Now at 21" class="compare-img" />
-          <span class="compare-badge badge-now" id="compareNowLabel">NOW • 21 ✨</span>
-
-          <!-- "Then" Photo (Clipped Overlay Layer) -->
-          <div class="compare-overlay" id="compareOverlay">
-            <img id="compareThenImg" src="images/photo-15.jpeg" alt="Baby Lexy Throwback" class="compare-img" />
-            <span class="compare-badge badge-then" id="compareThenLabel">THEN • OG DAYS 🎄</span>
-          </div>
-
-          <!-- Draggable Handle -->
-          <div class="compare-divider" id="compareDivider" style="left: 50%;">
-            <div class="compare-handle" aria-hidden="true">⇄</div>
-          </div>
-
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value="50"
-            class="compare-range"
-            id="compareRange"
-            aria-label="Slide to compare Then and Now photos"
-          />
-        </div>
-        <p class="compare-caption" id="compareCaption">
-          Same radiant smile—from Christmas tree days to turning 21! 💖
-        </p>
       </div>
     </section>
 
