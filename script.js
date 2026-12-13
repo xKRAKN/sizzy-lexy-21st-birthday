@@ -1,14 +1,15 @@
 // Optional: Paste your Firebase Realtime Database config below so new birthday wishes
 // appear in REAL TIME across everyone's phones and laptops on GitHub Pages!
 // (Leave databaseURL empty "" to use local + instant multi-tab sync only.)
-const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+const firebaseConfig = {
+  apiKey: "AIzaSyCJQsMRwWFBDlbxy3YmFyfxOQIg4INCwho",
+  authDomain: "sizzy-lexy-birthday.firebaseapp.com",
+  databaseURL: "https://sizzy-lexy-birthday-default-rtdb.firebaseio.com",
+  projectId: "sizzy-lexy-birthday",
+  storageBucket: "sizzy-lexy-birthday.firebasestorage.app",
+  messagingSenderId: "483261557810",
+  appId: "1:483261557810:web:27bc0adcfa35b8cd0aa02b",
+  measurementId: "G-RWYY5J48N3"
 };
 
 // Default Scrapbook Data for Sizzy Lexy's 21st Birthday
