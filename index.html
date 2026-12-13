@@ -52,7 +52,6 @@
         <span class="brand-title" id="topbarTitle">Happy 21st Birthday, Sizzy Lexy!</span>
       </div>
       <nav class="nav-links" aria-label="Page sections">
-        <a href="#letterSection">Note</a>
         <a href="#thenNowSection">Then &amp; Now</a>
         <a href="#reasonsSection">21 Reasons</a>
         <a href="#polaroidSection">Memories</a>
@@ -70,7 +69,7 @@
           <span id="musicIcon">🎵</span>
           <span class="btn-label">Melody</span>
         </button>
-        <button class="icon-btn primary-pill" id="customizeBtn" title="Customize Header & Letter">
+        <button class="icon-btn primary-pill" id="customizeBtn" title="Customize Header">
           <span>✏️</span>
           <span class="btn-label">Customize</span>
         </button>
@@ -94,26 +93,6 @@
           <button class="action-btn rose-btn" id="celebrateBurstBtn">🎊 Shower Confetti</button>
           <a href="#cakeSection" class="action-btn cream-btn">🕯️ Blow Out 21 Candles</a>
         </div>
-      </div>
-    </section>
-
-    <!-- Handwritten Birthday Letters From Multiple People -->
-    <section class="letter-section" id="letterSection">
-      <div class="section-title-wrap">
-        <span class="section-kicker">✉️ Personal Notes</span>
-        <h2 class="section-heading">Letters For Sizzy Lexy</h2>
-        <p class="section-hint">Switch between notes from different people or customize the active letter</p>
-      </div>
-
-      <div class="letter-tabs" id="letterTabs" role="tablist" aria-label="Birthday letters from different senders"></div>
-
-      <div class="paper-sheet">
-        <div class="paper-pin" aria-hidden="true">📌</div>
-        <div class="letter-header">
-          <span class="letter-date" id="letterDate">December 14, 2026 • Turning 21!</span>
-          <h3 class="letter-greeting" id="letterGreeting">Dearest Sizzy Lexy,</h3>
-        </div>
-        <div class="letter-body" id="letterBody"></div>
       </div>
     </section>
 
@@ -272,7 +251,7 @@
               id="capsuleMessage"
               rows="5"
               placeholder="Write your hopes for 21, favorite memories from today, or questions for yourself one year from now..."
-              maxlength="2500"
+              maxlength="1200"
               required
             ></textarea>
           </label>
@@ -349,7 +328,6 @@
 
   <!-- Mobile Bottom Thumb Dock (Android & iOS) -->
   <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Mobile quick navigation">
-    <a href="#letterSection" class="dock-item"><span>✉️</span><span>Note</span></a>
     <a href="#reasonsSection" class="dock-item"><span>💖</span><span>21</span></a>
     <a href="#polaroidSection" class="dock-item"><span>📸</span><span>Photos</span></a>
     <a href="#cakeSection" class="dock-item"><span>🎂</span><span>Cake</span></a>
@@ -378,18 +356,10 @@
   <div class="modal-backdrop" id="customizeModal" role="dialog" aria-modal="true" aria-label="Customize Birthday Page">
     <div class="customize-card">
       <div class="customize-header">
-        <h3>✏️ Personalize Scrapbook</h3>
+        <h3>✏️ Personalize Header</h3>
         <button class="modal-close" id="closeCustomizeBtn" aria-label="Close customize dialog">✕</button>
       </div>
       <form id="customizeForm" class="customize-form">
-        <label>
-          <span>Letter Sender Name</span>
-          <input type="text" id="inputLetterSender" maxlength="35" required />
-        </label>
-        <label>
-          <span>Letter Greeting</span>
-          <input type="text" id="inputLetterGreeting" maxlength="50" required />
-        </label>
         <label>
           <span>Hero Headline</span>
           <input type="text" id="inputHeroTitle" maxlength="60" required />
@@ -397,14 +367,6 @@
         <label>
           <span>Top Badge / Age or Date</span>
           <input type="text" id="inputHeroBadge" maxlength="60" required />
-        </label>
-        <label>
-          <span>Birthday Letter Message</span>
-          <textarea id="inputLetterText" rows="7" required></textarea>
-        </label>
-        <label>
-          <span>Letter Sign-Off</span>
-          <input type="text" id="inputSignature" maxlength="80" required />
         </label>
         <div class="customize-actions">
           <button type="button" class="action-btn cream-btn" id="resetCustomizeBtn">Reset Default</button>
