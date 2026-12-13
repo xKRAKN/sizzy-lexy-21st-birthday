@@ -315,9 +315,14 @@
         <p class="section-hint">Pin a heartfelt message or funny inside joke to the scrapbook board</p>
       </div>
 
+      <div class="live-sync-bar" id="liveSyncBar" aria-live="polite">
+        <span class="live-dot" id="liveSyncDot"></span>
+        <span id="liveSyncLabel">Live Wall Ready • Type below for instant preview</span>
+      </div>
+
       <form class="wish-form" id="wishForm">
         <div class="wish-inputs">
-          <input type="text" id="wishAuthor" placeholder="Your name (e.g., Your Sizzy)" maxlength="35" required />
+          <input type="text" id="wishAuthor" placeholder="Your name (e.g., Your Sizzy)" maxlength="45" required />
           <select id="wishColor" aria-label="Sticky note color">
             <option value="note-blush">🌸 Blush Pink Note</option>
             <option value="note-butter">🍋 Warm Butter Note</option>
@@ -325,9 +330,18 @@
             <option value="note-lavender">💜 Lavender Note</option>
           </select>
         </div>
-        <textarea id="wishMessage" rows="3" placeholder="Write your 21st birthday wish for Lexy..." maxlength="260" required></textarea>
+        <textarea id="wishMessage" rows="3" placeholder="Write your 21st birthday wish for Lexy..." maxlength="1500" required></textarea>
         <button type="submit" class="action-btn rose-btn">📌 Pin Birthday Note</button>
       </form>
+
+      <!-- Real-time typing preview note -->
+      <div class="live-preview-wrap" id="livePreviewWrap" hidden>
+        <article class="sticky-note note-blush live-preview-note" id="livePreviewNote">
+          <span class="live-preview-badge">✨ Live Preview</span>
+          <p id="livePreviewText"></p>
+          <div class="sticky-note-author" id="livePreviewAuthor"></div>
+        </article>
+      </div>
 
       <div class="wishes-board" id="wishesBoard"></div>
     </section>
@@ -386,7 +400,7 @@
         </label>
         <label>
           <span>Birthday Letter Message</span>
-          <textarea id="inputLetterText" rows="5" maxlength="800" required></textarea>
+          <textarea id="inputLetterText" rows="7" required></textarea>
         </label>
         <label>
           <span>Letter Sign-Off</span>
@@ -400,6 +414,9 @@
     </div>
   </div>
 
+  <!-- Optional Firebase Realtime Database SDK for cross-device real-time sync on GitHub Pages -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="script.js"></script>
   <audio id="birthdaySongAudio" preload="metadata" loop></audio>
 </body>
