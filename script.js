@@ -8,8 +8,8 @@ const firebaseConfig = {
   projectId: "sizzy-lexy-birthday",
   storageBucket: "sizzy-lexy-birthday.firebasestorage.app",
   messagingSenderId: "483261557810",
-  appId: "1:483261557810:web:27bc0adcfa35b8cd0aa02b",
-  measurementId: "G-RWYY5J48N3"
+  appId: "1:483261557810:web:96098ecf2836b4b00aa02b",
+  measurementId: "G-V6TY3MV4ZR"
 };
 
 // Default Scrapbook Data for Sizzy Lexy's 21st Birthday
