@@ -53,7 +53,7 @@ const POLAROID_PHOTOS = [
   {
     id: "p1",
     src: "images/photo-10.JPG",
-    defaultCaption: "Austine and Lexy💕",
+    defaultCaption: "Happy birthday to my sizzy Lexy! Always matching energy 💕",
     tilt: "-2.2deg"
   },
   {
@@ -65,7 +65,7 @@ const POLAROID_PHOTOS = [
   {
     id: "p3",
     src: "images/photo-01.JPG",
-    defaultCaption: "Hallway squad check✨",
+    defaultCaption: "Hallway squad check & cake box surprise! 🍰✨",
     tilt: "-1.5deg"
   },
   {
@@ -83,7 +83,7 @@ const POLAROID_PHOTOS = [
   {
     id: "p6",
     src: "images/photo-09.JPG",
-    defaultCaption: "Cuzies📸",
+    defaultCaption: "Studio booth chaos—nobody kept a straight face 😂📸",
     tilt: "1.6deg"
   },
   {
@@ -419,7 +419,7 @@ function renderGallery() {
     card.innerHTML = `
       <div class="polaroid-tape" aria-hidden="true"></div>
       <div class="polaroid-photo-wrap" data-index="${galleryIndex}">
-        <img src="${item.src}" alt="${escapeHTML(caption)}" loading="lazy" />
+        <img src="${item.src}" alt="${escapeHTML(caption)}" />
       </div>
       <div class="polaroid-caption" contenteditable="true" spellcheck="false" data-id="${item.id}" title="Click to edit caption">${escapeHTML(caption)}</div>
     `;
@@ -435,7 +435,7 @@ function renderGallery() {
     frame.className = "film-frame";
     frame.dataset.index = galleryIndex;
     frame.innerHTML = `
-      <img src="${item.src}" alt="${escapeHTML(caption)}" loading="lazy" />
+      <img src="${item.src}" alt="${escapeHTML(caption)}" />
       <div class="film-frame-meta">
         <span>${item.frameLabel}</span>
         <span>35MM</span>
@@ -711,7 +711,15 @@ function setupCakeInteractions() {
 let firebaseCapsulesRef = null;
 let lastKnownCapsuleCount = capsulesList.length;
 const unlockedCapsuleIds = new Set();
-const capsuleChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("lexy_bday_capsules_live") : null;
+
+let capsuleChannel = null;
+try {
+  if (typeof BroadcastChannel !== "undefined") {
+    capsuleChannel = new BroadcastChannel("lexy_bday_capsules_live");
+  }
+} catch {
+  capsuleChannel = null;
+}
 
 function setupTimeCapsule() {
   const form = document.getElementById("capsuleForm");
@@ -722,6 +730,8 @@ function setupTimeCapsule() {
   const syncPill = document.getElementById("capsuleSyncPill");
   const countBadge = document.getElementById("vaultCountBadge");
   const vaultGrid = document.getElementById("capsulesVaultGrid");
+
+  if (!form || !vaultGrid) return;
 
   const getCountdownText = () => {
     const target = new Date("2027-12-14T00:00:00");
@@ -749,7 +759,11 @@ function setupTimeCapsule() {
     saveJSON(STORAGE_KEYS.capsules, capsulesList);
     renderCapsules(false);
     if (capsuleChannel) {
-      capsuleChannel.postMessage({ capsules: capsulesList });
+      try {
+        capsuleChannel.postMessage({ capsules: capsulesList });
+      } catch {
+        // Ignore in private mode
+      }
     }
   };
 
@@ -767,6 +781,8 @@ function setupTimeCapsule() {
       const card = document.createElement("article");
       const popClass = animateFirst && idx === 0 ? " capsule-pop-in" : "";
       card.className = `sealed-capsule-item${popClass}`;
+      card.dataset.capId = capId;
+      card.dataset.capIndex = String(idx);
 
       const moodHtml = capsule.mood
         ? `<div class="capsule-item-mood">Vibe: ${escapeHTML(capsule.mood)}</div>`
@@ -799,61 +815,76 @@ function setupTimeCapsule() {
         <button type="button" class="capsule-lock-btn"${isUnlocked ? "" : " hidden"}>🔒 Lock Capsule</button>
       `;
 
-      const lockedBox = card.querySelector(".capsule-item-locked-box");
-      const passcodeRow = card.querySelector(".capsule-passcode-row");
-      const passcodeInput = card.querySelector(".capsule-passcode-input");
-      const unlockBtn = card.querySelector(".capsule-peek-toggle");
-      const errorEl = card.querySelector(".capsule-passcode-error");
-      const messageBox = card.querySelector(".capsule-item-message-box");
-      const lockBtn = card.querySelector(".capsule-lock-btn");
-      const sealEl = card.querySelector(".capsule-mini-seal");
-
-      const attemptUnlock = () => {
-        const entered = (passcodeInput.value || "").trim();
-        if (entered === CAPSULE_PASSCODE) {
-          unlockedCapsuleIds.add(capId);
-          errorEl.hidden = true;
-          lockedBox.hidden = true;
-          passcodeRow.hidden = true;
-          messageBox.hidden = false;
-          lockBtn.hidden = false;
-          if (sealEl) sealEl.textContent = "🔓";
-        } else {
-          errorEl.hidden = false;
-          passcodeInput.focus();
-        }
-      };
-
-      unlockBtn.addEventListener("click", attemptUnlock);
-      passcodeInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          attemptUnlock();
-        }
-      });
-
-      lockBtn.addEventListener("click", () => {
-        unlockedCapsuleIds.delete(capId);
-        passcodeInput.value = "";
-        errorEl.hidden = true;
-        messageBox.hidden = true;
-        lockBtn.hidden = true;
-        lockedBox.hidden = false;
-        passcodeRow.hidden = false;
-        if (sealEl) sealEl.textContent = "⏳";
-      });
-
       const delBtn = document.createElement("button");
       delBtn.type = "button";
       delBtn.className = "capsule-item-delete";
       delBtn.setAttribute("aria-label", `Delete capsule from ${capsule.author || "Lexy"}`);
       delBtn.textContent = "✕";
-      delBtn.addEventListener("click", () => deleteCapsule(capsule, idx));
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteCapsule(capsule, idx);
+      });
 
       card.appendChild(delBtn);
       vaultGrid.appendChild(card);
     });
   };
+
+  vaultGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".sealed-capsule-item");
+    if (!card) return;
+
+    const capId = card.dataset.capId;
+    const lockedBox = card.querySelector(".capsule-item-locked-box");
+    const passcodeRow = card.querySelector(".capsule-passcode-row");
+    const passcodeInput = card.querySelector(".capsule-passcode-input");
+    const errorEl = card.querySelector(".capsule-passcode-error");
+    const messageBox = card.querySelector(".capsule-item-message-box");
+    const lockBtn = card.querySelector(".capsule-lock-btn");
+    const sealEl = card.querySelector(".capsule-mini-seal");
+
+    if (e.target.closest(".capsule-peek-toggle")) {
+      e.preventDefault();
+      e.stopPropagation();
+      const entered = (passcodeInput ? passcodeInput.value : "").trim();
+      if (entered === CAPSULE_PASSCODE) {
+        if (capId) unlockedCapsuleIds.add(capId);
+        if (errorEl) errorEl.hidden = true;
+        if (lockedBox) lockedBox.hidden = true;
+        if (passcodeRow) passcodeRow.hidden = true;
+        if (messageBox) messageBox.hidden = false;
+        if (lockBtn) lockBtn.hidden = false;
+        if (sealEl) sealEl.textContent = "🔓";
+      } else {
+        if (errorEl) errorEl.hidden = false;
+        if (passcodeInput) passcodeInput.focus();
+      }
+      return;
+    }
+
+    if (e.target.closest(".capsule-lock-btn")) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (capId) unlockedCapsuleIds.delete(capId);
+      if (passcodeInput) passcodeInput.value = "";
+      if (errorEl) errorEl.hidden = true;
+      if (messageBox) messageBox.hidden = true;
+      if (lockBtn) lockBtn.hidden = true;
+      if (lockedBox) lockedBox.hidden = false;
+      if (passcodeRow) passcodeRow.hidden = false;
+      if (sealEl) sealEl.textContent = "⏳";
+    }
+  });
+
+  vaultGrid.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const input = e.target.closest(".capsule-passcode-input");
+    if (!input) return;
+    e.preventDefault();
+    const card = input.closest(".sealed-capsule-item");
+    const unlockBtn = card && card.querySelector(".capsule-peek-toggle");
+    if (unlockBtn) unlockBtn.click();
+  });
 
   if (capsuleChannel) {
     capsuleChannel.onmessage = (event) => {
@@ -950,7 +981,11 @@ function setupTimeCapsule() {
       saveJSON(STORAGE_KEYS.capsules, capsulesList);
       renderCapsules(true);
       if (capsuleChannel) {
-        capsuleChannel.postMessage({ capsules: capsulesList });
+        try {
+          capsuleChannel.postMessage({ capsules: capsulesList });
+        } catch {
+          // Ignore in private mode
+        }
       }
     }
 
@@ -1078,7 +1113,15 @@ function setupCustomizeModal() {
 // Guestbook Wishes Wall (Real-Time Preview + Cross-Tab + Firebase Realtime Database Sync)
 let firebaseWishesRef = null;
 let lastKnownWishCount = wishesList.length;
-const wishChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("lexy_bday_wishes_live") : null;
+
+let wishChannel = null;
+try {
+  if (typeof BroadcastChannel !== "undefined") {
+    wishChannel = new BroadcastChannel("lexy_bday_wishes_live");
+  }
+} catch {
+  wishChannel = null;
+}
 
 function setLiveSyncStatus(text, isCloud = false) {
   const label = document.getElementById("liveSyncLabel");
@@ -1101,7 +1144,11 @@ function deleteWish(wish, idx) {
   saveJSON(STORAGE_KEYS.wishes, wishesList);
   renderWishes(false);
   if (wishChannel) {
-    wishChannel.postMessage({ wishes: wishesList });
+    try {
+      wishChannel.postMessage({ wishes: wishesList });
+    } catch {
+      // Ignore in private mode
+    }
   }
 }
 
@@ -1250,7 +1297,11 @@ function setupWishForm() {
       saveJSON(STORAGE_KEYS.wishes, wishesList);
       renderWishes(true);
       if (wishChannel) {
-        wishChannel.postMessage({ wishes: wishesList });
+        try {
+          wishChannel.postMessage({ wishes: wishesList });
+        } catch {
+          // Ignore in private mode
+        }
       }
     }
 
