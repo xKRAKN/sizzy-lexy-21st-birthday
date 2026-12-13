@@ -11,61 +11,16 @@ const FIREBASE_CONFIG = {
 
 // Default Scrapbook Data for Sizzy Lexy's 21st Birthday
 const STORAGE_KEYS = {
-  profile: "lexy_bday_profile_v21",
+  profile: "lexy_bday_profile_v24",
   captions: "lexy_bday_captions_v1",
   wishes: "lexy_bday_wishes_v1",
   reasons: "lexy_bday_reasons_v21",
   capsule: "lexy_bday_time_capsule_22_v1"
 };
 
-const DEFAULT_LETTERS = [
-  {
-    id: "mimim",
-    sender: "Mimim 🍓",
-    greeting: "Happy, happy birthday to our sweetest and loudest Lexy 🎉❤️",
-    dateLabel: "December 14, 2026 • From Mimim",
-    body:
-      "I know life hasn't always been easy for you and there are days when the weight of everything feels too heavy. You've been through so much especially growing up without your Papa by your side and yet you continue to face life with so much courage and grace.\n\nWhat amazes us most about you is that despite the pain and struggles you've experienced you never let them take away your beautiful heart. You remain kind, generous, compassionate (medjo) and thoughtful. You are always there for us your cousins and most especially to your friends, offering support, understanding, and love even when you might be fighting your own silent battles. (Namujane)\n\nI hope you never forget how special you are. You deserve the same kindness, love, and support that you so freely give to everyone around you and please remember that you don't always have to be strong. It's okay to feel sad, to cry, to rest, and to have days when you don't have everything figured out.\n\nAs you celebrate another year of life, I pray that the coming days bring you more reasons to smile, peace in your heart, healing for the things you don't always talk about and happiness that you've long deserved. May life be gentler with you, and may you always find people who will love and support you just as genuinely as you do them.\n\nKeep that beautiful heart of yours but never forget to take care of it too. I am so proud of you duhh hahahah we appreciate you and we are blessed to have you in our lives.",
-    signoffLead: "Happy Birthday! I love you more than you know. Never lose hope because your story is still unfolding and there are so many beautiful chapters waiting for you. Don't forget that mimim is always here for you kabalo kanana anong ara sa lamesa lang ha? 😘",
-    signature: "— Mimim 🍓"
-  },
-  {
-    id: "sizzy",
-    sender: "Your Sizzy 💖",
-    greeting: "Dearest Sizzy Lexy,",
-    dateLabel: "December 14, 2026 • Turning 21!",
-    body:
-      "Happy, happy 21st birthday to my sizzy Lexy! Looking back at all our snapshots—from crazy school days and late-night street hangouts to dress-up celebrations and childhood throwbacks—it's impossible not to smile.\n\nThank you for always bringing warmth, humor, and genuine kindness everywhere you go. May this new chapter bring you endless reasons to laugh until your stomach hurts, dreams that turn into reality, and people who cherish you just as much as we do.",
-    signoffLead: "Cheers to more memories, more spontaneous trips, and an amazing year ahead!",
-    signature: "— Forever cheering you on, Your Sizzy 💖"
-  },
-  {
-    id: "squad",
-    sender: "The Squad ✨",
-    greeting: "Hey Birthday Girl Lexy,",
-    dateLabel: "Chapter 21 • Squad Note",
-    body:
-      "Twenty-one looks so good on you! Between chaotic studio booth sessions, random food runs, and late-night chika that stretches way past midnight, every hangout with you turns into a story we bring up for months.\n\nHere's to bigger adventures, zero dull moments, and keeping our core energy strong all year long.",
-    signoffLead: "See you at the next celebration—drinks and laughs on us!",
-    signature: "— Always in your corner, The Squad 🥂✨"
-  },
-  {
-    id: "family",
-    sender: "Family 🎂",
-    greeting: "Happy 21st, Sweet Lexy,",
-    dateLabel: "December 14 • Family Love",
-    body:
-      "Watching you grow into such a kind-hearted, resilient, and bright young woman fills our hearts with so much pride. Even as you step into your twenties and chase new goals, you'll always have your home base cheering for you.\n\nMay good health, peace of mind, and genuine joy follow you wherever life takes you.",
-    signoffLead: "Wishing you blessings upon blessings on your special day.",
-    signature: "— With all our love, Family ❤️"
-  }
-];
-
 const DEFAULT_PROFILE = {
   heroTitle: "Happy 21st Birthday, Sizzy Lexy!",
-  heroBadge: "✨ Chapter 21 • December 14, 2026 ✨",
-  letters: DEFAULT_LETTERS,
-  activeLetterId: "mimim"
+  heroBadge: "✨ Chapter 21 • December 14, 2026 ✨"
 };
 
 const THEN_NOW_PAIRS = [
@@ -228,24 +183,6 @@ const DEFAULT_WISHES = [];
 
 // State
 let profileData = loadJSON(STORAGE_KEYS.profile, DEFAULT_PROFILE);
-if (!Array.isArray(profileData.letters) || profileData.letters.length === 0) {
-  profileData = {
-    heroTitle: profileData.heroTitle || DEFAULT_PROFILE.heroTitle,
-    heroBadge: profileData.heroBadge || DEFAULT_PROFILE.heroBadge,
-    letters: [
-      {
-        ...DEFAULT_LETTERS[0],
-        body: profileData.letterText || DEFAULT_LETTERS[0].body,
-        signature: profileData.signature || DEFAULT_LETTERS[0].signature
-      },
-      ...DEFAULT_LETTERS.slice(1)
-    ],
-    activeLetterId: "sizzy"
-  };
-}
-if (!profileData.activeLetterId) {
-  profileData.activeLetterId = profileData.letters[0].id;
-}
 let savedCaptions = loadJSON(STORAGE_KEYS.captions, {});
 let wishesList = loadJSON(STORAGE_KEYS.wishes, DEFAULT_WISHES);
 let savedReasons = loadJSON(STORAGE_KEYS.reasons, DEFAULT_REASONS);
@@ -492,47 +429,11 @@ function renderReasons() {
   };
 }
 
-function getActiveLetter() {
-  return (
-    profileData.letters.find((l) => l.id === profileData.activeLetterId) ||
-    profileData.letters[0]
-  );
-}
-
-// Apply Header & Handwritten Letters From Multiple People
+// Apply Header Data
 function applyProfileData() {
-  document.getElementById("topbarTitle").textContent = profileData.heroTitle;
-  document.getElementById("heroTitle").textContent = profileData.heroTitle;
-  document.getElementById("heroBadge").textContent = profileData.heroBadge;
-
-  const tabsContainer = document.getElementById("letterTabs");
-  if (tabsContainer) {
-    tabsContainer.innerHTML = "";
-    profileData.letters.forEach((letter) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `letter-tab-btn${letter.id === profileData.activeLetterId ? " active" : ""}`;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", letter.id === profileData.activeLetterId ? "true" : "false");
-      btn.textContent = letter.sender;
-      btn.addEventListener("click", () => {
-        profileData.activeLetterId = letter.id;
-        saveJSON(STORAGE_KEYS.profile, profileData);
-        applyProfileData();
-      });
-      tabsContainer.appendChild(btn);
-    });
-  }
-
-  const active = getActiveLetter();
-  document.getElementById("letterDate").textContent = active.dateLabel || "December 14, 2026 • Turning 21!";
-  document.getElementById("letterGreeting").textContent = active.greeting || "Dearest Sizzy Lexy,";
-
-  const letterBody = document.getElementById("letterBody");
-  const paragraphs = (active.body || "").split(/\n\s*\n/).filter(Boolean);
-  const pHtml = paragraphs.map((text) => `<p>${escapeHTML(text)}</p>`).join("");
-  const lead = active.signoffLead || "Cheers to more memories and an amazing year ahead!";
-  letterBody.innerHTML = `${pHtml}<p class="letter-signoff">${escapeHTML(lead)}<br /><strong id="letterSignature">${escapeHTML(active.signature)}</strong></p>`;
+  document.getElementById("topbarTitle").textContent = profileData.heroTitle || DEFAULT_PROFILE.heroTitle;
+  document.getElementById("heroTitle").textContent = profileData.heroTitle || DEFAULT_PROFILE.heroTitle;
+  document.getElementById("heroBadge").textContent = profileData.heroBadge || DEFAULT_PROFILE.heroBadge;
 }
 
 // Render Polaroid Wall & 35mm Film Strip
@@ -1008,13 +909,8 @@ function setupCustomizeModal() {
   const form = document.getElementById("customizeForm");
 
   openBtn.addEventListener("click", () => {
-    const active = getActiveLetter();
-    document.getElementById("inputLetterSender").value = active.sender;
-    document.getElementById("inputLetterGreeting").value = active.greeting;
-    document.getElementById("inputHeroTitle").value = profileData.heroTitle;
-    document.getElementById("inputHeroBadge").value = profileData.heroBadge;
-    document.getElementById("inputLetterText").value = active.body;
-    document.getElementById("inputSignature").value = active.signature;
+    document.getElementById("inputHeroTitle").value = profileData.heroTitle || DEFAULT_PROFILE.heroTitle;
+    document.getElementById("inputHeroBadge").value = profileData.heroBadge || DEFAULT_PROFILE.heroBadge;
     modal.classList.add("active");
   });
 
@@ -1024,11 +920,7 @@ function setupCustomizeModal() {
   });
 
   resetBtn.addEventListener("click", () => {
-    profileData = {
-      ...DEFAULT_PROFILE,
-      letters: DEFAULT_LETTERS.map((l) => ({ ...l })),
-      activeLetterId: DEFAULT_LETTERS[0].id
-    };
+    profileData = { ...DEFAULT_PROFILE };
     saveJSON(STORAGE_KEYS.profile, profileData);
     applyProfileData();
     modal.classList.remove("active");
@@ -1036,20 +928,8 @@ function setupCustomizeModal() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const activeIdx = profileData.letters.findIndex((l) => l.id === profileData.activeLetterId);
-    const idx = activeIdx >= 0 ? activeIdx : 0;
-    const currentLetter = profileData.letters[idx];
-
     profileData.heroTitle = document.getElementById("inputHeroTitle").value.trim() || DEFAULT_PROFILE.heroTitle;
     profileData.heroBadge = document.getElementById("inputHeroBadge").value.trim() || DEFAULT_PROFILE.heroBadge;
-    profileData.letters[idx] = {
-      ...currentLetter,
-      sender: document.getElementById("inputLetterSender").value.trim() || currentLetter.sender,
-      greeting: document.getElementById("inputLetterGreeting").value.trim() || currentLetter.greeting,
-      body: document.getElementById("inputLetterText").value.trim() || currentLetter.body,
-      signature: document.getElementById("inputSignature").value.trim() || currentLetter.signature
-    };
-
     saveJSON(STORAGE_KEYS.profile, profileData);
     applyProfileData();
     modal.classList.remove("active");
