@@ -1,15 +1,12 @@
-// Optional: Paste your Firebase Realtime Database config below so new birthday wishes
-// appear in REAL TIME across everyone's phones and laptops on GitHub Pages!
-// (Leave databaseURL empty "" to use local + instant multi-tab sync only.)
-const firebaseConfig = {
+// Firebase Realtime Database config for cross-device real-time sync on GitHub Pages
+const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCJQsMRwWFBDlbxy3YmFyfxOQIg4INCwho",
   authDomain: "sizzy-lexy-birthday.firebaseapp.com",
   databaseURL: "https://sizzy-lexy-birthday-default-rtdb.firebaseio.com",
   projectId: "sizzy-lexy-birthday",
   storageBucket: "sizzy-lexy-birthday.firebasestorage.app",
   messagingSenderId: "483261557810",
-  appId: "1:483261557810:web:96098ecf2836b4b00aa02b",
-  measurementId: "G-V6TY3MV4ZR"
+  appId: "1:483261557810:web:4df3c1354cb143fc0aa02b"
 };
 
 // Default Scrapbook Data for Sizzy Lexy's 21st Birthday
@@ -226,6 +223,7 @@ const FILM_PHOTOS = [
   }
 ];
 
+// Empty by default so no starter notes are hardcoded or auto-seeded
 const DEFAULT_WISHES = [];
 
 // State
@@ -1073,6 +1071,22 @@ function setLiveSyncStatus(text, isCloud = false) {
   }
 }
 
+function deleteWish(wish, idx) {
+  if (firebaseWishesRef && wish._key) {
+    firebaseWishesRef.child(wish._key).remove().catch(() => {
+      showMobileToast("Couldn't delete from Firebase—check database rules");
+    });
+    return;
+  }
+  wishesList.splice(idx, 1);
+  lastKnownWishCount = wishesList.length;
+  saveJSON(STORAGE_KEYS.wishes, wishesList);
+  renderWishes(false);
+  if (wishChannel) {
+    wishChannel.postMessage({ wishes: wishesList });
+  }
+}
+
 function renderWishes(animateFirst = false) {
   const board = document.getElementById("wishesBoard");
   board.innerHTML = "";
@@ -1083,16 +1097,24 @@ function renderWishes(animateFirst = false) {
     const popClass = animateFirst && idx === 0 ? " note-pop-in" : "";
     note.className = `sticky-note ${wish.color || "note-blush"}${popClass}`;
     note.style.setProperty("--note-tilt", tilts[idx % tilts.length]);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "wish-delete-btn";
+    delBtn.setAttribute("aria-label", `Delete wish from ${wish.author || "guest"}`);
+    delBtn.textContent = "✕";
+    delBtn.addEventListener("click", () => deleteWish(wish, idx));
+
     note.innerHTML = `
       <p>“${escapeHTML(wish.message)}”</p>
       <div class="sticky-note-author">— ${escapeHTML(wish.author)}</div>
     `;
+    note.appendChild(delBtn);
     board.appendChild(note);
   });
 }
 
 function initRealtimeWishesSync() {
-  // 1. Instant cross-tab sync within the same browser
   if (wishChannel) {
     wishChannel.onmessage = (event) => {
       if (event.data && Array.isArray(event.data.wishes)) {
@@ -1115,7 +1137,6 @@ function initRealtimeWishesSync() {
     }
   });
 
-  // 2. Real-time cross-device sync via Firebase Realtime Database (when configured)
   if (
     typeof firebase !== "undefined" &&
     FIREBASE_CONFIG &&
@@ -1129,33 +1150,39 @@ function initRealtimeWishesSync() {
       const db = firebase.database();
       firebaseWishesRef = db.ref("sizzy_lexy_21st_wishes");
 
-      firebaseWishesRef.on("value", (snapshot) => {
-        const val = snapshot.val();
-        if (!val) {
-          // Seed initial wishes into Firebase the very first time
-          const seedPayload = {};
-          DEFAULT_WISHES.slice().reverse().forEach((item, idx) => {
-            seedPayload[`seed_${idx}`] = {
-              ...item,
-              createdAt: Date.now() - (DEFAULT_WISHES.length - idx) * 1000
-            };
-          });
-          firebaseWishesRef.set(seedPayload);
-          return;
-        }
+      firebaseWishesRef.on(
+        "value",
+        (snapshot) => {
+          const val = snapshot.val();
+          if (!val) {
+            wishesList = [];
+            lastKnownWishCount = 0;
+            saveJSON(STORAGE_KEYS.wishes, wishesList);
+            renderWishes(false);
+            setLiveSyncStatus("🟢 Live Connected • 0 wishes synced across all devices", true);
+            return;
+          }
 
-        const items = Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        const hasNewArrival = items.length > lastKnownWishCount;
-        lastKnownWishCount = items.length;
-        wishesList = items;
-        saveJSON(STORAGE_KEYS.wishes, wishesList);
-        renderWishes(hasNewArrival);
-        setLiveSyncStatus(`🟢 Live Connected • ${items.length} wishes synced across all devices`, true);
+          const items = Object.entries(val)
+            .map(([key, item]) => ({ ...item, _key: key }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-        if (hasNewArrival) {
-          showMobileToast("💌 New live birthday wish pinned!");
+          const hasNewArrival = items.length > lastKnownWishCount;
+          lastKnownWishCount = items.length;
+          wishesList = items;
+          saveJSON(STORAGE_KEYS.wishes, wishesList);
+          renderWishes(hasNewArrival);
+          setLiveSyncStatus(`🟢 Live Connected • ${items.length} wishes synced across all devices`, true);
+
+          if (hasNewArrival) {
+            showMobileToast("💌 New live birthday wish pinned!");
+          }
+        },
+        (err) => {
+          const code = err && err.code ? ` (${err.code})` : "";
+          setLiveSyncStatus(`⚠️ Firebase sync error${code} • Using local view`, false);
         }
-      });
+      );
     } catch {
       setLiveSyncStatus("Live Wall Ready • Instant local & tab sync active", false);
     }
@@ -1173,7 +1200,6 @@ function setupWishForm() {
   const previewText = document.getElementById("livePreviewText");
   const previewAuthor = document.getElementById("livePreviewAuthor");
 
-  // Real-time live preview as the user types or changes note color
   const updateLivePreview = () => {
     const author = authorInput.value.trim();
     const message = messageInput.value.trim();
@@ -1204,7 +1230,10 @@ function setupWishForm() {
     const newWish = { author, color, message, createdAt: Date.now() };
 
     if (firebaseWishesRef) {
-      firebaseWishesRef.push(newWish);
+      firebaseWishesRef.push(newWish).catch((err) => {
+        const code = err && err.code ? ` (${err.code})` : "";
+        showMobileToast(`Could not save to Firebase${code}`);
+      });
     } else {
       wishesList.unshift(newWish);
       lastKnownWishCount = wishesList.length;
