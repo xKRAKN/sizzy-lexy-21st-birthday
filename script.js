@@ -23,23 +23,6 @@ const DEFAULT_PROFILE = {
   heroBadge: "✨ Chapter 21 • December 14, 2026 ✨"
 };
 
-const THEN_NOW_PAIRS = [
-  {
-    thenSrc: "images/photo-15.jpeg",
-    nowSrc: "images/photo-05.JPG",
-    thenLabel: "THEN • OG DAYS 🎄",
-    nowLabel: "NOW • 21 ✨",
-    caption: "Same radiant smile—from Christmas tree days to turning 21! 💖"
-  },
-  {
-    thenSrc: "images/photo-14.jpeg",
-    nowSrc: "images/photo-10.JPG",
-    thenLabel: "THEN • ROAD TRIP 🚗",
-    nowLabel: "NOW • SIZZY DUO 💕",
-    caption: "From childhood backseat grins to matching energy with your sizzy! ✨"
-  }
-];
-
 const DEFAULT_REASONS = [
   "Your contagious laugh that instantly brightens any room 😂✨",
   "Always down for spontaneous food trips and late-night chika 🍔🌙",
@@ -297,7 +280,6 @@ function saveJSON(key, value) {
 document.addEventListener("DOMContentLoaded", () => {
   spawnAmbientBalloons();
   applyProfileData();
-  setupThenNowSlider();
   renderReasons();
   renderGallery();
   renderWishes();
@@ -324,50 +306,6 @@ function spawnAmbientBalloons() {
     el.style.animationDelay = `${-(i * 1.4)}s`;
     container.appendChild(el);
   }
-}
-
-// Then vs. Now Comparison Slider
-function setupThenNowSlider() {
-  const range = document.getElementById("compareRange");
-  const overlay = document.getElementById("compareOverlay");
-  const divider = document.getElementById("compareDivider");
-  const thenImg = document.getElementById("compareThenImg");
-  const nowImg = document.getElementById("compareNowImg");
-  const thenLabel = document.getElementById("compareThenLabel");
-  const nowLabel = document.getElementById("compareNowLabel");
-  const caption = document.getElementById("compareCaption");
-  const pairBtns = document.querySelectorAll(".pair-btn");
-
-  const setPosition = (val) => {
-    const pct = Math.max(0, Math.min(100, Number(val)));
-    overlay.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    divider.style.left = `${pct}%`;
-  };
-
-  range.addEventListener("input", (e) => setPosition(e.target.value));
-
-  pairBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      pairBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-
-      const pair = THEN_NOW_PAIRS[Number(btn.dataset.pair)];
-      if (!pair) return;
-      thenImg.src = pair.thenSrc;
-      nowImg.src = pair.nowSrc;
-      thenLabel.textContent = pair.thenLabel;
-      nowLabel.textContent = pair.nowLabel;
-      caption.textContent = pair.caption;
-      range.value = 50;
-      setPosition(50);
-    });
-  });
-
-  setPosition(50);
 }
 
 // "21 Things We Love About Lexy" Flip Cards
